@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: rabbitmq
+spec:
+  displayName: RabbitMQ
+  summary: Discovers the RabbitMQ clusters of a cluster and inspects their queues, exchanges, connections and messages through the Management API, read-only by default.
+  description: |
+    Support for [RabbitMQ](https://www.rabbitmq.com/): a RabbitMQ console in the
+    Freelens session that is already authenticated to the Kubernetes cluster.
+
+    The extension discovers the RabbitMQ clusters that run in the cluster, from
+    the `RabbitmqCluster` resources of the RabbitMQ Cluster Operator and from
+    the Services that expose the Management API, such as those of the Bitnami
+    chart. It reads their credentials from the Secrets that the operator or the
+    chart created, opens a port-forward to the Management API, and adds
+    **RabbitMQ** to the cluster sidebar:
+
+    - **Clusters** and **Overview**: every discovered target, with its version,
+      its message rates and the memory, disk and alarms of each node.
+    - **Health**: read-only checks of what needs attention, critical first,
+      each linked to the queue, the channel or the node concerned.
+    - **Queues**, with a **Message Inspector** that decodes the dead-letter
+      headers and tells why each message failed.
+    - **Exchanges**, with their bindings, and **Connections**, with the
+      channels, the consumers and the workloads that opened them.
+
+    Everything is read-only until you turn on **Write Mode** for a target, for
+    the session: it then publishes, purges, deletes and replays dead letters,
+    each after a confirmation. Message peeks requeue every message, so nothing
+    is consumed, and passwords are never sent to the renderer, persisted or
+    logged.
+
+    ## Requirements
+
+    - The management plugin enabled on the brokers, as in the `*-management`
+      images, the RabbitMQ Cluster Operator and the Bitnami chart
+    - Access to the cluster to read `RabbitmqCluster` resources, Services,
+      workloads and Secrets, and the `pods/portforward` permission
+  tier: official
+  package: "@freelensapp/rabbitmq-extension"
+  versions:
+  - version: 1.0.0
+    freelens: ^2.0.0
+  homepage: https://github.com/freelensapp/freelens-rabbitmq-extension
+  repository: https://github.com/freelensapp/freelens-rabbitmq-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Tal Naeh
+    url: https://github.com/Tal-Naeh
