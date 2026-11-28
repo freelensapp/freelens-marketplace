@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: eso
+spec:
+  displayName: External Secrets Operator
+  summary: Lists and details of the resources of the External Secrets Operator, with the sync status of each object at a glance and a Force Sync action.
+  description: |
+    Support for the [External Secrets Operator](https://external-secrets.io/)
+    (ESO), which syncs the secrets of an external store, such as a cloud secret
+    manager or Vault, into Kubernetes Secrets, and pushes Secrets back to a
+    store.
+
+    The extension adds **External Secrets** to the cluster sidebar, with a page
+    for each of five kinds: **External Secrets**, **Cluster External
+    Secrets**, **Push Secrets**, **Secret Stores** and **Cluster Secret
+    Stores**:
+
+    - **Lists** with the columns of `kubectl get` and the sync status of each
+      object at a glance, from its `Ready` condition.
+    - **Details** with what the details of Freelens leave out, such as the
+      target Secret and the store of an ExternalSecret as links, its policies
+      and its data mappings, and the provider of a store.
+    - **Secrets**: the details of a Secret that ESO manages link back to the
+      ExternalSecret that owns it.
+    - **Force Sync**, in the menu of an ExternalSecret or a
+      ClusterExternalSecret, which makes the controller refresh the Secret
+      right away.
+
+    While the extension is enabled, the five kinds are listed once, under
+    External Secrets, and left out of the Custom Resources tree of the sidebar.
+
+    ## Requirements
+
+    - The External Secrets Operator, serving `external-secrets.io/v1`, as ESO
+      does from 0.16 on, or `external-secrets.io/v1beta1` of an older release
+    - `patch` on `externalsecrets` or `clusterexternalsecrets`, for Force Sync
+  tier: official
+  package: "@freelensapp/eso-extension"
+  versions:
+  - version: 2.3.1
+    freelens: ^2.0.0
+  homepage: https://github.com/freelensapp/freelens-eso-extension
+  repository: https://github.com/freelensapp/freelens-eso-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Nídio Dolfini
+    url: https://github.com/nidiodolfini
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini
