@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: gpu
+spec:
+  displayName: GPU
+  summary: Per-pod and per-device GPU usage, VRAM, power and health, read from the GPU exporters already in the cluster, with no DaemonSet and no port-forward.
+  description: |
+    GPU usage per pod and per device: utilisation, VRAM, power and health for
+    every pod that holds a GPU and for every card or MIG slice, and a GPU
+    section in the details of a Pod and of a Node.
+
+    The extension installs nothing in the cluster: it discovers a GPU metrics
+    exporter that already runs there, such as NVIDIA dcgm-exporter from the GPU
+    Operator, the AMD Device Metrics Exporter or a per-process exporter, and
+    reads it through the pod proxy of the API server, over the connection
+    Freelens already has, with no DaemonSet, no port-forward and no Prometheus.
+    When no exporter answers, it reads the same metrics from a
+    Prometheus-compatible query API in the cluster. It adds **GPU** to the
+    cluster sidebar, with eight views:
+
+    - **Pods**, **GPUs** and **Allocation**: who holds which card or MIG slice,
+      the health of each device, and the capacity of each node next to what
+      its pods request.
+    - **Namespaces**: whose GPUs these are, and whether they are used.
+    - **Inference**: vLLM servers next to their GPUs, with the KV cache, the
+      queue and the tokens per second.
+    - **Idle & waste**: the pods that hold VRAM while idle, and for how long.
+    - **Pending**: the pods waiting for a GPU, and why.
+    - **Exporters**: what discovery found, and the targets pinned by hand.
+
+    It is the graphical counterpart of
+    [kubectl-gpugo](https://github.com/Tal-Naeh/kubectl-gpugo) and shares its
+    attribution rules, so both tools show the same numbers.
+
+    ## Requirements
+
+    - A GPU metrics exporter the extension recognises: NVIDIA dcgm-exporter,
+      with `--kubernetes`, the GPU Operator default, for the attribution to
+      pods, or a per-process exporter that emits `gpu_process_memory_bytes`
+    - Access to `list` pods and nodes, and to `get` `pods/proxy` in the
+      namespace of the exporter
+  tier: official
+  package: "@freelensapp/gpu-extension"
+  versions:
+  - version: 1.1.0
+    freelens: ^2.0.0
+  homepage: https://github.com/freelensapp/freelens-gpu-extension
+  repository: https://github.com/freelensapp/freelens-gpu-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Tal Naeh
+    url: https://github.com/Tal-Naeh
