@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: keda
+spec:
+  displayName: KEDA
+  summary: Lists and details of the scaled objects, scaled jobs and trigger authentications of KEDA, with actions to pause, scale to zero and resume autoscaling.
+  description: |
+    Support for [KEDA](https://keda.sh/), the Kubernetes Event-driven
+    Autoscaling, which scales a workload on the events and the metrics of the
+    systems it reads from, down to zero and back up.
+
+    The extension adds **KEDA** to the cluster sidebar: **Scaled Objects**,
+    **Scaled Jobs**, **Trigger Authentications** and **Cluster Trigger
+    Authentications**, with the columns of `kubectl get`:
+
+    - **Lists** with the status of each object in one badge, from its
+      conditions, and a column menu that hides and shows columns.
+    - **Details** of each kind: the workload that a ScaledObject scales and the
+      HorizontalPodAutoscaler created for it as links, one section per trigger
+      with its metadata and its authentication, each parameter of an
+      authentication with where its value comes from, and the scaling events
+      of the object.
+    - **Pause Autoscaling** and **Resume Autoscaling**, in the menu of a
+      ScaledObject or a ScaledJob, and **Scale to Zero** for a ScaledObject,
+      which write the annotations that the controller reads.
+
+    While the extension is enabled, the four kinds are listed once, under KEDA,
+    and left out of the Custom Resources tree of the sidebar.
+
+    ## Requirements
+
+    - KEDA 2.x, which serves `keda.sh/v1alpha1`
+    - `patch` on `scaledobjects` or `scaledjobs`, for the actions of the menu
+  tier: official
+  package: "@freelensapp/keda-extension"
+  versions:
+  - version: 2.0.2
+    freelens: ^2.0.0
+  homepage: https://github.com/freelensapp/freelens-keda-extension
+  repository: https://github.com/freelensapp/freelens-keda-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Nídio Dolfini
+    url: https://github.com/nidiodolfini
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini
