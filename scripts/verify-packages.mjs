@@ -3,12 +3,14 @@
 // requests from forks, whose manifests may point at any package.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { load } from "js-yaml";
 import semver from "semver";
+import { isSignedList } from "./index-signature.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, "..");
@@ -18,18 +20,31 @@ const MAX_TARBALL_BYTES = 64 * 1024 * 1024;
 const MAX_UNPACKED_BYTES = 256 * 1024 * 1024;
 const TIMEOUT_MS = 60_000;
 const ANNOTATE = process.env.GITHUB_ACTIONS === "true";
+const SLSA_PROVENANCE = "https://slsa.dev/provenance/v1";
 
 // An item is identified by everything that is checked, so a change of any of
 // these fields verifies the item again.
 function itemKey(spec, item) {
-  return JSON.stringify([spec.package, item.version, item.freelens, item.url ?? null, item.integrity ?? null]);
+  return JSON.stringify([
+    spec.package,
+    spec.repository ?? null,
+    item.version,
+    item.freelens,
+    item.url ?? null,
+    item.sha256 ?? null,
+    item.provenance ?? null,
+  ]);
 }
 
 function parseArgs(argv) {
-  const args = { base: undefined };
+  const args = { base: undefined, baseIndex: undefined, updateSha256: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--base" && i + 1 < argv.length) {
       args.base = argv[++i];
+    } else if (argv[i] === "--base-index" && i + 1 < argv.length) {
+      args.baseIndex = argv[++i];
+    } else if (argv[i] === "--update-sha256") {
+      args.updateSha256 = true;
     } else {
       throw new Error(`Unknown argument: ${argv[i]}`);
     }
@@ -71,6 +86,29 @@ function baseKeys(base) {
     if (typeof spec?.package !== "string" || !Array.isArray(spec.versions)) continue;
     for (const item of spec.versions) {
       if (item && typeof item === "object") keys.add(itemKey(spec, item));
+    }
+  }
+  return keys;
+}
+
+// The keys of the items of a signed extensions.json. Its signature says that
+// the commit job verified every item of it before it signed it, so they are
+// not verified again; an unsigned or forged list vouches for nothing.
+function baseIndexKeys(path) {
+  let list;
+  try {
+    list = JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    return new Set();
+  }
+  if (!isSignedList(list)) {
+    console.log(`${path} is not signed by the commit job, so every item is verified`);
+    return new Set();
+  }
+  const keys = new Set();
+  for (const { spec } of list.items ?? []) {
+    for (const item of spec?.versions ?? []) {
+      keys.add(itemKey(spec, item));
     }
   }
   return keys;
@@ -168,23 +206,103 @@ function readPackageJson(tgz) {
   throw new Error("no package.json in the top directory of the tarball");
 }
 
-async function verifyItem(spec, item) {
-  const errors = [];
-  let tgz;
-  if (item.url === undefined) {
-    const meta = await fetchJson(
-      `${NPM_REGISTRY}/${spec.package.replace("/", "%2f")}/${encodeURIComponent(item.version)}`,
-    );
-    if (typeof meta?.dist?.tarball !== "string" || typeof meta.dist.integrity !== "string") {
-      return [`${spec.package}@${item.version}: no tarball or integrity on npm`];
+function npmVersionUrl(spec, item) {
+  return `${NPM_REGISTRY}/${spec.package.replace("/", "%2f")}/${encodeURIComponent(item.version)}`;
+}
+
+// The tarball of an item, checked against what its source vouches for: npm
+// against its dist.integrity, a url against nothing, as sha256 of the item is
+// the only checksum of it.
+async function fetchTarball(spec, item) {
+  if (item.url !== undefined) {
+    return fetchBytes(item.url);
+  }
+  const meta = await fetchJson(npmVersionUrl(spec, item));
+  if (typeof meta?.dist?.tarball !== "string" || typeof meta.dist.integrity !== "string") {
+    throw new Error(`${spec.package}@${item.version}: no tarball or integrity on npm`);
+  }
+  const tgz = await fetchBytes(meta.dist.tarball);
+  const error = checkIntegrity(tgz, meta.dist.integrity);
+  if (error) {
+    throw new Error(`${meta.dist.tarball}: ${error}`);
+  }
+  return tgz;
+}
+
+// `gh attestation verify` checks the Sigstore signature, that the attestation
+// names the digest of the tarball, and that it was built in the repository.
+// A version from npm is checked against the bundle that npm publishes, signed
+// with SHA-512 of the tarball; a url of a GitHub release against the
+// attestations that GitHub keeps of the repository.
+async function checkProvenance(spec, item, tgz) {
+  const repository = spec.repository?.replace(/^https:\/\/github\.com\//, "");
+  const dir = mkdtempSync(join(tmpdir(), "verify-packages-"));
+  try {
+    const file = join(dir, "package.tgz");
+    writeFileSync(file, tgz);
+    const args = ["attestation", "verify", file, "--repo", repository];
+    if (item.url === undefined) {
+      const url = `${NPM_REGISTRY}/-/npm/v1/attestations/${spec.package.replace("/", "%2f")}@${encodeURIComponent(item.version)}`;
+      const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (!response.ok && response.status !== 404) {
+        throw new Error(`GET ${url}: HTTP ${response.status}`);
+      }
+      const { attestations } = response.ok ? await response.json() : {};
+      const bundle = attestations?.find(({ predicateType }) => predicateType === SLSA_PROVENANCE)?.bundle;
+      if (!bundle) {
+        return `${spec.package}@${item.version} has no provenance on npm`;
+      }
+      const bundleFile = join(dir, "bundle.jsonl");
+      writeFileSync(bundleFile, `${JSON.stringify(bundle)}\n`);
+      args.push("--bundle", bundleFile, "--digest-alg", "sha512");
     }
-    tgz = await fetchBytes(meta.dist.tarball);
-    const error = checkIntegrity(tgz, meta.dist.integrity);
-    if (error) return [`${meta.dist.tarball}: ${error}`];
-  } else {
-    tgz = await fetchBytes(item.url);
-    const error = checkIntegrity(tgz, item.integrity ?? "");
-    if (error) return [`${item.url}: ${error}`];
+    try {
+      execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: TIMEOUT_MS });
+    } catch (error) {
+      const detail = (error.stderr || error.message)
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .join(" ");
+      return `provenance for ${repository} not verified: ${detail}`;
+    }
+    return undefined;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// Rewrites sha256 of the item of a version in the manifest as text, so that
+// the rest of the file keeps its formatting.
+function updateSha256(path, version, digest) {
+  const file = join(REPO_ROOT, path);
+  const text = readFileSync(file, "utf8");
+  const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`(\\n  - version: "?${escaped}"?\\n(?:    [^\\n]*\\n)*?    sha256: )[0-9a-f]{64}`);
+  if (!pattern.test(text)) {
+    throw new Error(`no sha256 of version ${version} in ${path}`);
+  }
+  writeFileSync(file, text.replace(pattern, `$1${digest}`), "utf8");
+}
+
+async function verifyItem(path, spec, item, { updateSha256: update }) {
+  const errors = [];
+  const tgz = await fetchTarball(spec, item);
+
+  const digest = createHash("sha256").update(tgz).digest("hex");
+  if (digest !== item.sha256) {
+    // Only a version from npm, whose tarball cannot be replaced, is updated.
+    if (update && item.url === undefined) {
+      updateSha256(path, item.version, digest);
+      console.log(`         sha256 updated from ${item.sha256} to ${digest}`);
+    } else {
+      return [`sha256 mismatch: expected ${item.sha256}, got ${digest}`];
+    }
+  }
+
+  if (item.provenance === true) {
+    const error = await checkProvenance(spec, item, tgz);
+    if (error) errors.push(error);
   }
 
   const pkg = readPackageJson(tgz);
@@ -209,7 +327,12 @@ async function verifyItem(spec, item) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const known = args.base === undefined ? new Set() : baseKeys(args.base);
+  const known =
+    args.base !== undefined
+      ? baseKeys(args.base)
+      : args.baseIndex !== undefined
+        ? baseIndexKeys(args.baseIndex)
+        : new Set();
 
   let checked = 0;
   let failed = 0;
@@ -225,7 +348,7 @@ async function main() {
       checked++;
       let errors;
       try {
-        errors = await verifyItem(spec, item);
+        errors = await verifyItem(path, spec, item, args);
       } catch (error) {
         errors = [error.message];
       }
@@ -244,7 +367,12 @@ async function main() {
     }
   }
 
-  const scope = args.base === undefined ? "" : ` changed since ${args.base}`;
+  const scope =
+    args.base !== undefined
+      ? ` changed since ${args.base}`
+      : args.baseIndex !== undefined
+        ? ` not in ${args.baseIndex}`
+        : "";
   console.log(`\nVerified ${checked} item(s)${scope}, ${failed} failed.`);
   if (failed > 0) process.exit(1);
 }

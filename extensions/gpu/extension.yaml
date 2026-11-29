@@ -46,6 +46,8 @@ spec:
   versions:
   - version: 1.1.0
     freelens: ^2.0.0
+    sha256: df70a345851a1e031bb3bebb2a0ac64d1bf925a5b838d47738d337b7430fd870
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-gpu-extension
   repository: https://github.com/freelensapp/freelens-gpu-extension
   license: MIT

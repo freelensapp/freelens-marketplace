@@ -30,6 +30,8 @@ spec:
   versions:
   - version: 1.1.0
     freelens: ^2.0.0
+    sha256: 509b3ebe03a4910561f5a71c0e9fa7f796c87ea2ac518e0e17f65cc83a8faf89
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-vals-extension
   repository: https://github.com/freelensapp/freelens-vals-extension
   license: MIT

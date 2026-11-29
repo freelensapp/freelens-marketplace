@@ -11,6 +11,7 @@ spec:
   versions:
   - version: 0.5.0
     freelens: ^2.0.0
+    sha256: aa4afc9a6fb00d6f0e7253baf178c3f09a61db23e1e465f1202bd5ce711fce20
   homepage: https://github.com/mojish/freelens-resource-filter-extension
   repository: https://github.com/mojish/freelens-resource-filter-extension
   license: MIT

@@ -21,8 +21,12 @@ const API_VERSION = "freelens.app/v1";
 const TIER_ORDER = { official: 0, community: 1 };
 
 // The order of the keys of an item of versions. The Renovate pattern relies
-// on it: it bumps the first item only when the item ends after `freelens:`.
-const VERSION_KEYS = ["version", "freelens", "url", "integrity"];
+// on it: it bumps the first item only when `sha256:` follows `freelens:`.
+const VERSION_KEYS = ["version", "freelens", "url", "sha256", "provenance"];
+
+// The repository that an attestation of provenance names, which Verify
+// packages compares with spec.repository.
+const GITHUB_REPOSITORY = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
 // Freelens 1.x has no marketplace, so an item only for it would never be
 // offered.
@@ -63,6 +67,10 @@ function checkVersions(spec, fail) {
   let previous;
   spec.versions.forEach((item, index) => {
     const where = `spec.versions[${index}]`;
+
+    if (item.provenance === true && !GITHUB_REPOSITORY.test(spec.repository ?? "")) {
+      fail(`${where}.provenance: needs spec.repository of the form https://github.com/<owner>/<repo>`);
+    }
 
     const keys = Object.keys(item);
     const expected = VERSION_KEYS.filter((key) => keys.includes(key));

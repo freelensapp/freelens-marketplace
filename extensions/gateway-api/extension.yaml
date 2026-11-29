@@ -35,6 +35,8 @@ spec:
   versions:
   - version: 1.0.0
     freelens: ^2.0.0
+    sha256: 94d60a8c379964c71d9fb8c60315374f2b7c2201cd90db814e3228307f8235e5
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-gateway-api-extension
   repository: https://github.com/freelensapp/freelens-gateway-api-extension
   license: MIT

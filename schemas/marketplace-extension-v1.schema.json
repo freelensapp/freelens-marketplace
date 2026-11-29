@@ -143,18 +143,37 @@
           "pattern": "^https://",
           "description": "The URL of the tarball; without it, the version is installed from npm"
         },
-        "integrity": {
+        "sha256": {
           "type": "string",
-          "pattern": "^sha(256|384|512)-[A-Za-z0-9+/]+={0,2}$",
-          "description": "The Subresource Integrity of the tarball at url"
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The SHA-256 of the tarball in lowercase hex, whether from npm or from url"
+        },
+        "provenance": {
+          "type": "boolean",
+          "description": "The build provenance of the tarball is attested for spec.repository: on npm for a version from npm, on GitHub for a url of a GitHub release. Verify packages checks it"
         }
       },
-      "required": ["version", "freelens"],
-      "dependentRequired": {
-        "url": ["integrity"],
-        "integrity": ["url"]
+      "required": ["version", "freelens", "sha256"],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "provenance": {
+            "const": true
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": ["provenance", "url"]
       },
-      "additionalProperties": false
+      "then": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https://github\\.com/[^/]+/[^/]+/releases/download/"
+          }
+        }
+      }
     },
     "Author": {
       "description": "A person, as in the people fields of package.json",

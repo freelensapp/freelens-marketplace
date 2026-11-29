@@ -11,6 +11,8 @@ spec:
   versions:
   - version: 2.0.0
     freelens: ^2.0.0
+    sha256: 1ad0c9cc6e84c58410d232bc9826c02fc521c32822d9f5d511a9914bff97d029
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-resource-map-extension
   repository: https://github.com/freelensapp/freelens-resource-map-extension
   license: MIT

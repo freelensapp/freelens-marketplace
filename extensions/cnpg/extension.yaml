@@ -43,6 +43,8 @@ spec:
   versions:
   - version: 2.0.0
     freelens: ^2.0.0
+    sha256: d645611683c6c178f920027bbedb74ceafca58f767e89356a444bb5d4be6144c
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-cnpg-extension
   repository: https://github.com/freelensapp/freelens-cnpg-extension
   license: MIT

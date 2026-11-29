@@ -140,14 +140,14 @@
       "description": [
         "The npm package of an extension.yaml and the version of the first item of its versions, the newest one.",
         "The fields are matched separately and combined, as other fields lie between them. `package:` is anchored at a key of spec, indented by two spaces, so that no other key matches.",
-        "The version matches only in the first item, right after `versions:`, and only when the item ends after `freelens:`: an item with `url:` is not on npm, and older items serve older Freelens versions. RE2 has no lookahead, so the pattern consumes the start of the next line, and relies on the order of the keys of an item (version, freelens, url, integrity), which scripts/build-extensions.mjs enforces."
+        "The version matches only in the first item, right after `versions:`, and only when `sha256:` follows `freelens:`: an item with `url:` between them is not on npm, and older items serve older Freelens versions. It relies on the order of the keys of an item (version, freelens, url, sha256, provenance), which scripts/build-extensions.mjs enforces. The bump leaves sha256 of the old version, which sha256-update.yaml replaces on the branch."
       ],
       "customType": "regex",
       "managerFilePatterns": ["/^extensions/[^/]+/extension\\.yaml$/"],
       "matchStringsStrategy": "combination",
       "matchStrings": [
         "\\n  package:[ \\t]*[\"']?(?<depName>[^\"'\\s]+)[\"']?[ \\t]*\\n",
-        "\\n  versions:[ \\t]*\\n  - version:[ \\t]*[\"']?(?<currentValue>[^\"'\\s]+)[\"']?[ \\t]*\\n    freelens:[^\\n]*(?:\\n+(?:  [^ ]|[^ \\n])|\\n*$)"
+        "\\n  versions:[ \\t]*\\n  - version:[ \\t]*[\"']?(?<currentValue>[^\"'\\s]+)[\"']?[ \\t]*\\n    freelens:[^\\n]*\\n    sha256:"
       ],
       "datasourceTemplate": "npm",
       "versioningTemplate": "npm"

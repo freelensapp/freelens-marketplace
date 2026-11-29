@@ -10,7 +10,10 @@ on:
       - scripts/verify-packages.mjs
   workflow_dispatch: {}
 
+# attestations: gh attestation verify reads the attestations of a GitHub
+# release through the API.
 permissions:
+  attestations: read
   contents: read
 
 jobs:
@@ -66,6 +69,7 @@ jobs:
       - name: Verify packages
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |-
           if [ -n "$BASE_SHA" ]; then
             pnpm --color=always verify --base "$BASE_SHA"

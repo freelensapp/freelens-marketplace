@@ -11,6 +11,8 @@ spec:
   versions:
   - version: 2.0.1
     freelens: ^2.0.0
+    sha256: ace9d244f04af7ddc4fee7b7a914d9f406942e4d6b2e151a44d1f6049aa94fe4
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-kamaji-extension
   repository: https://github.com/freelensapp/freelens-kamaji-extension
   license: MIT

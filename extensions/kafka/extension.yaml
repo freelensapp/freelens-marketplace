@@ -44,6 +44,8 @@ spec:
   versions:
   - version: 2.0.0
     freelens: ^2.0.0
+    sha256: f49d8beca5eee1c531ed615922abf4456cb0786ae52e1c390d9861a0e6b31f64
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-kafka-extension
   repository: https://github.com/freelensapp/freelens-kafka-extension
   license: MIT

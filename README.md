@@ -23,6 +23,8 @@ To add or update an extension, see [docs/extensions.md](docs/extensions.md).
 - `schemas/marketplace-extension-list-v1.schema.json`: JSON Schema of the list
 - `scripts/build-extensions.mjs`: validates the manifests and writes the list
 - `scripts/verify-packages.mjs`: checks the packages against the manifests
+- `scripts/sign-extensions.mjs`, `scripts/index-signature.mjs`: the signature
+  of the list
 - `extensions.json`: the list, generated, read by Freelens
 - `docs/extensions.md`: the documentation for authors of extensions
 
@@ -44,6 +46,8 @@ spec:
   versions:
   - version: 6.2.0
     freelens: ^2.0.0
+    sha256: a6031c00b344537f1c7a053750e0897a2ffee5a97de7b6e54a5067922b736494
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-fluxcd-extension
   repository: https://github.com/freelensapp/freelens-fluxcd-extension
   license: MIT
@@ -51,20 +55,23 @@ spec:
 
 Freelens offers the newest item of `versions` whose `freelens` range matches
 the running Freelens. An item without `url` is installed from npm; an item
-with `url` and `integrity` from that tarball.
+with `url` from that tarball. Either is installed only when its digest is
+`sha256`, and `provenance: true` marks one whose build provenance is attested
+for `repository`.
 
 ## CI
 
 - **Validate manifests** (`build-extensions.yaml`, `pnpm build`): checks every
   manifest offline, against the schema and the rules of
   [docs/extensions.md](docs/extensions.md), and the generated list against its
-  schema. On `v1`, it also commits the regenerated `extensions.json`.
+  schema. On `v1`, it also verifies the items the previous list lacks, signs
+  the list and commits the regenerated `extensions.json`.
 - **Verify packages** (`verify-packages.yaml`, `pnpm verify`): on a pull
   request that changes `extensions/`, downloads the package of every added or
   changed item of `versions`, from npm or from its `url`, and checks its
-  integrity, its name and version, and its `engines.freelens`.
+  `sha256`, its provenance, its name and version, and its `engines.freelens`.
 - **Renovate** bumps the first item of `versions` of an entry when it comes
-  from npm.
+  from npm, and `sha256-update.yaml` updates its `sha256` on the branch.
 
 Trunk and Biome check the formatting of every file, the manifests included.
 
@@ -80,7 +87,8 @@ pnpm build
 
 `pnpm build` validates the manifests and regenerates `extensions.json`.
 `pnpm verify` downloads and checks the packages of every item, or with
-`pnpm verify --base v1` those that `v1` lacks.
+`pnpm verify --base v1` those that `v1` lacks. It checks provenance with
+[`gh`](https://cli.github.com), logged in.
 
 Before opening a PR, check and fix the formatting:
 

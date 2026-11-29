@@ -11,6 +11,8 @@ spec:
   versions:
   - version: 5.0.0
     freelens: ^2.0.0
+    sha256: 92fde4de455b51d52299c36ff9a30380d68a6f880ac1af6ff97e865bc26c730a
+    provenance: true
   homepage: https://github.com/jkroepke/lens-extension-certificate-info
   repository: https://github.com/jkroepke/lens-extension-certificate-info
   license: Apache-2.0
