@@ -46,7 +46,7 @@ spec:
   tier: official
   package: "@freelensapp/velero-extension"
   versions:
-  - version: 1.0.0
+  - version: 1.0.1
     freelens: ^2.0.0
     sha256: 4c23d228a8e280c952c1e0f38e2019ebf14b07225ee58e3f2df5fb6f263c0453
   homepage: https://github.com/freelensapp/freelens-velero-extension
