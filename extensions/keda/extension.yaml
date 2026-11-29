@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: keda
+spec:
+  displayName: KEDA
+  summary: Lists and details of the scaled objects, scaled jobs, trigger authentications and cloud event sources of KEDA, with the current value of each trigger.
+  description: |
+    Support for [KEDA](https://keda.sh/), the Kubernetes Event-driven
+    Autoscaling, which scales a workload on the events and the metrics of the
+    systems it reads from, down to zero and back up.
+
+    The extension adds **KEDA** to the cluster sidebar: **Scaled Objects**,
+    **Scaled Jobs**, **Trigger Authentications**, **Cluster Trigger
+    Authentications**, **Cloud Event Sources** and **Cluster Cloud Event
+    Sources**, with the columns of `kubectl get`:
+
+    - **Details** of each kind, next to the printer columns, the conditions and
+      the events that Freelens shows for any custom resource: for a
+      ScaledObject or a ScaledJob, its triggers, with the current value of each
+      trigger of a ScaledObject, and the objects it ties together, with their
+      state; for an authentication, where each parameter comes from; for an
+      event source, where its events go and which types it sends.
+    - **Pause Autoscaling** and **Resume Autoscaling**, in the menu of a
+      ScaledObject or a ScaledJob; for a ScaledObject, Pause asks for the
+      replicas to keep, and `0` scales the workload to zero.
+
+    While the extension is enabled, the six kinds are listed once, under KEDA,
+    and left out of the Custom Resources tree of the sidebar.
+
+    ## Requirements
+
+    - KEDA 2.x, which serves `keda.sh/v1alpha1` and `eventing.keda.sh/v1alpha1`
+    - `patch` on `scaledobjects` or `scaledjobs`, for the actions of the menu
+    - `get` on `external.metrics.k8s.io`, for the current value of the triggers
+  tier: official
+  package: "@freelensapp/keda-extension"
+  versions:
+  - version: 2.1.0
+    freelens: ^2.1.0
+  homepage: https://github.com/freelensapp/freelens-keda-extension
+  repository: https://github.com/freelensapp/freelens-keda-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Nídio Dolfini
+    url: https://github.com/nidiodolfini
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini

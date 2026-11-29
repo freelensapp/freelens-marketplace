@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: kubeswift
+spec:
+  displayName: KubeSwift
+  summary: List pages, details, lifecycle actions, creation forms and consoles for every custom resource of KubeSwift, the Kubernetes-native virtual machine runtime.
+  description: |
+    Support for [KubeSwift](https://github.com/kubeswift-io/kubeswift), the
+    Kubernetes-native virtual machine runtime.
+
+    The extension covers every KubeSwift custom resource, 19 kinds across 10
+    API groups, with list pages, detail drawers, lifecycle actions, creation
+    forms and consoles, grouped in the cluster sidebar under **Guests**, **Boot
+    and Images**, **Data Protection**, **Migrations**, **GPU**, **Sandboxes**
+    and **Fleet**:
+
+    - **Guest lifecycle**: Start and Stop, each from a dialog that lists the
+      exact API calls it is about to make.
+    - **Data protection**: snapshots, restores in place or as a clone, snapshot
+      schedules, and the storage locations of the snapshots.
+    - **Migrations**: Start Migration with a node picker, and a guard against a
+      live migration on `ReadWriteOnce` storage.
+    - **Creation forms** for guests, guest classes, images, kernels, seed
+      profiles, guest pools, sandboxes and sandbox pools, validated against the
+      rules of the CRDs as you type.
+    - **Consoles**: the serial console of a virtual machine in a terminal tab
+      of Freelens, and a read-only console of a sandbox.
+
+    The extension reads and writes the resources through the Kubernetes API of
+    the cluster, with no dependency on the KubeSwift UI gateway.
+
+    ## Requirements
+
+    - Kubernetes >= 1.24
+    - KubeSwift v0.18.x: the views track the v0.18.0 CRDs, of the API
+      `v1alpha1`
+  tier: official
+  package: "@freelensapp/kubeswift-extension"
+  versions:
+  - version: 1.0.0
+    freelens: ^2.0.0
+  homepage: https://github.com/freelensapp/freelens-kubeswift-extension
+  repository: https://github.com/freelensapp/freelens-kubeswift-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini

@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: velero
+spec:
+  displayName: Velero
+  summary: Backups, restores, schedules and storage locations of Velero, with their logs and results, and actions that write only once turned on for an installation.
+  description: |
+    Support for [Velero](https://velero.io/), the backup and recovery tool for
+    Kubernetes: backups, restores, schedules and storage locations, with their
+    logs and results.
+
+    The extension adds **Velero** to the cluster sidebar, with an **Overview**
+    of the installation and a page for each of its ten kinds: **Backups**,
+    **Restores**, **Schedules**, **Backup Storage Locations**, **Volume
+    Snapshot Locations**, **Backup Repositories**, **Pod Volume Backups**,
+    **Pod Volume Restores**, **Data Uploads** and **Data Downloads**:
+
+    - **Overview**: what needs attention, the operations in flight, the newest
+      completed backup, the operations of the last 24 hours, 7 days or 30 days
+      on a line of time, and, once asked, the version and the plugins of the
+      server.
+    - **The workspace of a backup or a restore**: its summary, and the log, the
+      results, the resources and the volumes that Velero wrote into its
+      storage, each loaded when you ask for it.
+    - **Schedules**: the next run, computed from the cron expression, and
+      whether the schedule keeps to it.
+    - **Actions**: back up now, create a backup or a schedule, restore, pause
+      and resume a schedule, and delete a backup.
+
+    It reaches the cluster through the connection Freelens already has, and
+    writes nothing until writes are turned on for one installation of Velero,
+    after which each write is reviewed and confirmed before it is sent. It
+    needs nothing in the cluster beyond Velero itself, and it is not a Velero
+    product.
+
+    ## Requirements
+
+    - Velero 1.18, the release it is tested with, serving `velero.io/v1`, and
+      `velero.io/v2alpha1` for the data uploads and downloads of the data
+      movement
+    - An identity that may `list` the kinds of Velero, for the views, and
+      `create` its requests and objects in the namespace of the installation,
+      for the tabs of a workspace and the actions
+  tier: official
+  package: "@freelensapp/velero-extension"
+  versions:
+  - version: 1.0.0
+    freelens: ^2.0.0
+  homepage: https://github.com/freelensapp/freelens-velero-extension
+  repository: https://github.com/freelensapp/freelens-velero-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini

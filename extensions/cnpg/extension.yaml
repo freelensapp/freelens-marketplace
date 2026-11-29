@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: cnpg
+spec:
+  displayName: CloudNativePG
+  summary: The PostgreSQL clusters of the CloudNativePG operator, from their resources to what happens in the databases right now, with write actions and forms.
+  description: |
+    Support for [CloudNativePG](https://cloudnative-pg.io/), the Kubernetes
+    operator for PostgreSQL: every PostgreSQL cluster the operator manages, from
+    the Kubernetes resources down to what happens inside the databases right
+    now.
+
+    The extension adds **CloudNativePG** to the cluster sidebar:
+
+    - **Overview**: the health of every PostgreSQL cluster at a glance.
+    - **Clusters**, with the **Live View** of a cluster (replication, sessions,
+      database sizes, WAL and archiving, and their trends), its **Logs** on one
+      time axis, its **Timeline** and the **Failover Quorums**.
+    - **Databases**: databases, roles, publications and subscriptions.
+    - **Backups**: backups, scheduled backups and the object stores of the
+      Barman Cloud plugin, with their recovery windows.
+    - **Pooling**, **Images** and **Operator**.
+
+    The write actions (backups, switchover, restart, reload, fencing,
+    hibernation, the schedules, the maintenance window, the destroy of a
+    replica, the pause of a pooler) and the creation forms write only after a
+    dialog has listed the exact API calls. A cluster also has a local port
+    forward, psql in a terminal tab of Freelens, its PostgreSQL configuration
+    and a diagnostic report. CloudNativePG is a trademark of the Linux
+    Foundation; this extension is not a CloudNativePG product.
+
+    ## Requirements
+
+    - The CloudNativePG operator in the cluster, with the API
+      `postgresql.cnpg.io/v1`
+    - Optional: the Barman Cloud plugin, for object stores, WAL archiving and
+      backups through the plugin, and the VolumeSnapshot CRDs with a CSI driver
+      that supports snapshots, for backups taken as volume snapshots
+  tier: official
+  package: "@freelensapp/cnpg-extension"
+  versions:
+  - version: 2.0.0
+    freelens: ^2.0.0
+  homepage: https://github.com/freelensapp/freelens-cnpg-extension
+  repository: https://github.com/freelensapp/freelens-cnpg-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini

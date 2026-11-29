@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: cert-manager
+spec:
+  displayName: cert-manager
+  summary: Lists and details of the certificates, issuers, requests, orders and challenges of cert-manager, with the validity left and actions to renew and approve.
+  description: |
+    Support for [cert-manager](https://cert-manager.io/), the controller that
+    issues and renews TLS certificates in a Kubernetes cluster.
+
+    The extension adds **Cert Manager** to the cluster sidebar:
+    **Certificates**, **Issuers**, **ClusterIssuers**, **CertificateRequests**,
+    **Orders** and **Challenges**:
+
+    - **Certificates**: a summary of the health of the certificates, and how
+      much of its validity each one has left, as a bar from green to red.
+    - **Details** that read the issued certificate from its Secret, with its
+      X.509 data, and link the objects of an issuance to each other.
+    - **Actions**, each after a confirmation: Force Renew of a certificate,
+      approval or denial of a request, deletion of a certificate with its
+      Secret, and deletion of a stuck order or challenge. Edit YAML opens any of
+      the six kinds in an editor.
+    - **Create**: a wizard for a Certificate, and an editor with a template for
+      a CertificateRequest, an Issuer or a ClusterIssuer.
+
+    While the extension is enabled, the six kinds are listed once, under Cert
+    Manager, and left out of the Custom Resources tree of the sidebar.
+
+    ## Requirements
+
+    - cert-manager 1.x, which serves `cert-manager.io/v1` and
+      `acme.cert-manager.io/v1`
+    - The permission of each action, such as `update` on `certificates/status`
+      for Force Renew
+  tier: official
+  package: "@freelensapp/cert-manager-extension"
+  versions:
+  - version: 0.7.1
+    freelens: ^2.1.0
+  homepage: https://github.com/freelensapp/freelens-cert-manager-extension
+  repository: https://github.com/freelensapp/freelens-cert-manager-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Maifee Ul Asad
+    url: https://github.com/maifeeulasad
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini

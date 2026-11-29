@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: kafka
+spec:
+  displayName: Apache Kafka
+  summary: Discovers the Kafka clusters that a cluster runs or uses, and browses their topics, messages, consumer groups and brokers with no manual port-forward.
+  description: |
+    Support for [Apache Kafka](https://kafka.apache.org/): a Kafka console in
+    the Freelens session that is already authenticated to the Kubernetes
+    cluster, with no manual `kubectl port-forward`.
+
+    The extension discovers the Kafka clusters that the cluster runs or uses:
+    Strimzi `Kafka` resources, Services that expose the Kafka ports, and
+    external or managed Kafka, such as Amazon MSK, Confluent Cloud, Aiven or
+    Redpanda, that its workloads refer to. It takes the credentials from the
+    Secrets of the cluster, and reaches the brokers that only the cluster can
+    route to through a port-forward to each broker. It adds **Apache Kafka** to
+    the cluster sidebar:
+
+    - **Clusters**, **Overview** and **Brokers**: the discovered targets, their
+      security profile, the brokers, the controller and their configuration.
+    - **Topics**: partitions, replicas, health and size on disk, the
+      configuration, and a read-only **Browse** and **Tail** of the messages,
+      with filters, seek by timestamp and Avro and Protobuf decoding.
+    - **Consumer Groups**: the members, the offsets and the lag.
+    - **Schema Registry**, **Kafka Connect** and **ACLs**, for the clusters
+      where their endpoints are configured.
+
+    Writes are off by default. A write mode for one target, for the session,
+    unlocks producing a message, deleting topics, resetting the offsets of a
+    consumer group, managing the Schema Registry and Kafka Connect, and
+    creating and deleting ACLs, each after a confirmation.
+
+    ## Requirements
+
+    - Kafka brokers reached over plaintext or TLS, with no authentication,
+      SASL/PLAIN, SASL/SCRAM, mTLS, or AWS IAM for Amazon MSK
+    - Access to the cluster to read Strimzi resources, Services, Pods, Secrets
+      and ConfigMaps, and to open port-forwards
+  tier: official
+  package: "@freelensapp/kafka-extension"
+  versions:
+  - version: 2.0.0
+    freelens: ^2.0.0
+  homepage: https://github.com/freelensapp/freelens-kafka-extension
+  repository: https://github.com/freelensapp/freelens-kafka-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini
+  - name: Oleksii Kraievyi
+    url: https://github.com/kappa8219

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: sveltos
+spec:
+  displayName: Sveltos
+  summary: The clusters of a Sveltos fleet, the profiles that target them, the add-ons deployed on each one and what went wrong, modeled on the Sveltos dashboard.
+  description: |
+    Support for [Sveltos](https://projectsveltos.io/), the Kubernetes add-on
+    controller that deploys Helm charts, Kubernetes resources and Kustomize
+    outputs across a fleet of clusters. Modeled on the official
+    [Sveltos dashboard](https://github.com/projectsveltos/dashboard), it shows
+    the clusters of the fleet, the profiles that target them, the add-ons
+    deployed on each one and what went wrong.
+
+    The extension adds **Sveltos** to the cluster sidebar:
+
+    - **Overview**: the Sveltos release, with a check for updates, and counters
+      of the kinds, the ready clusters, the failing add-ons and the Helm charts
+      that are up to date.
+    - **Sveltos Clusters**: the dashboard of the clusters and their add-ons,
+      down to the Helm release of an add-on.
+    - **Cluster Profiles**, **Profiles** and **Dependencies**: the matching
+      clusters of each profile, and the deployment stages of the profiles.
+    - **Add-ons**, **Dry Run**, **Event Sources**, **Event Triggers** and
+      **Classifiers**.
+
+    The Sveltos resources are read from the management cluster, through the
+    Freelens session that is already authenticated to it, and the Helm release
+    of an add-on from the managed cluster, with the kubeconfig Secret that
+    Sveltos uses to reach it. The latest Sveltos release and the chart logos
+    come from the internet. In the cluster, the extension writes only to a
+    `SveltosCluster`: it pauses or resumes it, and edits its labels and
+    annotations.
+
+    ## Requirements
+
+    - Sveltos installed in the management cluster
+  tier: official
+  package: "@freelensapp/sveltos-extension"
+  versions:
+  - version: 2.1.0
+    freelens: ^2.0.0
+  homepage: https://github.com/freelensapp/freelens-sveltos-extension
+  repository: https://github.com/freelensapp/freelens-sveltos-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini
+  - name: Alberto Lunghi
+    url: https://github.com/albyrex
