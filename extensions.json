@@ -16,7 +16,9 @@
         "versions": [
           {
             "version": "2.1.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "7a97938bd5ec5bbd7433c4daf7a7843d143cd11875e310c525c9313da3fbb82b",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-agentbridge-extension",
@@ -45,7 +47,9 @@
         "versions": [
           {
             "version": "1.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "4e4f902b9de6c2b5e13c8c2d4df31ec5a9bce91ca9d9e95717834d200da67b03",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-ai-extension",
@@ -83,7 +87,8 @@
         "versions": [
           {
             "version": "0.7.1",
-            "freelens": "^2.1.0"
+            "freelens": "^2.1.0",
+            "sha256": "c80e9f9f5fa17cd4e388bcfd1a4cd4d2fb58122099e7b1920108ebc1d053441e"
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-cert-manager-extension",
@@ -117,7 +122,9 @@
         "versions": [
           {
             "version": "2.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "d645611683c6c178f920027bbedb74ceafca58f767e89356a444bb5d4be6144c",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-cnpg-extension",
@@ -147,7 +154,9 @@
         "versions": [
           {
             "version": "2.3.2",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "051ef26046c41914ab0e64a58e9777f90dd58e0c39c5e6dc11c1705f9dbaff22",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-eso-extension",
@@ -181,7 +190,9 @@
         "versions": [
           {
             "version": "6.2.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "a6031c00b344537f1c7a053750e0897a2ffee5a97de7b6e54a5067922b736494",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-fluxcd-extension",
@@ -219,7 +230,9 @@
         "versions": [
           {
             "version": "1.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "1511f618eb4f315c6e735f0753ebac57de841c1b0ca43c4a0cc0091f58d8c533",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-for-claude-extension",
@@ -249,7 +262,9 @@
         "versions": [
           {
             "version": "1.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "94d60a8c379964c71d9fb8c60315374f2b7c2201cd90db814e3228307f8235e5",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-gateway-api-extension",
@@ -279,7 +294,9 @@
         "versions": [
           {
             "version": "1.1.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "df70a345851a1e031bb3bebb2a0ac64d1bf925a5b838d47738d337b7430fd870",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-gpu-extension",
@@ -309,7 +326,9 @@
         "versions": [
           {
             "version": "2.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "f49d8beca5eee1c531ed615922abf4456cb0786ae52e1c390d9861a0e6b31f64",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-kafka-extension",
@@ -342,7 +361,9 @@
         "versions": [
           {
             "version": "2.0.1",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "ace9d244f04af7ddc4fee7b7a914d9f406942e4d6b2e151a44d1f6049aa94fe4",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-kamaji-extension",
@@ -365,7 +386,9 @@
         "versions": [
           {
             "version": "2.4.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "94177f1e3d285405bc2b65fe2d70fde93dd5962c3aeea8180761b58b827868a4",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-karpenter-extension",
@@ -403,7 +426,9 @@
         "versions": [
           {
             "version": "2.1.0",
-            "freelens": "^2.1.0"
+            "freelens": "^2.1.0",
+            "sha256": "119e80654e2aae1497f2eba4367a18b67dff8fa554c12eda2c9a86521c3bdd8b",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-keda-extension",
@@ -437,7 +462,9 @@
         "versions": [
           {
             "version": "1.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "167dacb70c105d096e17e98f7812e1fddd9edfd39b0ea8df1024b4433dd86bd9",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-kubeswift-extension",
@@ -467,7 +494,9 @@
         "versions": [
           {
             "version": "1.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "380cb13befb13c94a813fc504b99fafdbd85bdcef6e4af43f32773ba1e4d5e0d",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-rabbitmq-extension",
@@ -496,7 +525,9 @@
         "versions": [
           {
             "version": "2.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "1ad0c9cc6e84c58410d232bc9826c02fc521c32822d9f5d511a9914bff97d029",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-resource-map-extension",
@@ -519,7 +550,9 @@
         "versions": [
           {
             "version": "2.1.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "37fccaca01c827d653561cfe8b84bac0d36b9a9b35c81b7e37e52423ff1af108",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-sveltos-extension",
@@ -553,7 +586,9 @@
         "versions": [
           {
             "version": "1.1.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "509b3ebe03a4910561f5a71c0e9fa7f796c87ea2ac518e0e17f65cc83a8faf89",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-vals-extension",
@@ -583,7 +618,8 @@
         "versions": [
           {
             "version": "1.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "4c23d228a8e280c952c1e0f38e2019ebf14b07225ee58e3f2df5fb6f263c0453"
           }
         ],
         "homepage": "https://github.com/freelensapp/freelens-velero-extension",
@@ -612,7 +648,9 @@
         "versions": [
           {
             "version": "5.0.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "92fde4de455b51d52299c36ff9a30380d68a6f880ac1af6ff97e865bc26c730a",
+            "provenance": true
           }
         ],
         "homepage": "https://github.com/jkroepke/lens-extension-certificate-info",
@@ -634,7 +672,8 @@
         "versions": [
           {
             "version": "0.5.0",
-            "freelens": "^2.0.0"
+            "freelens": "^2.0.0",
+            "sha256": "aa4afc9a6fb00d6f0e7253baf178c3f09a61db23e1e465f1202bd5ce711fce20"
           }
         ],
         "homepage": "https://github.com/mojish/freelens-resource-filter-extension",
@@ -648,5 +687,68 @@
         ]
       }
     }
-  ]
+  ],
+  "sigstoreBundle": {
+    "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+    "verificationMaterial": {
+      "certificate": {
+        "rawBytes": "MIIHbzCCBvSgAwIBAgIUEa8Sjad2twDgOUCRiKD4+eZHTIQwCgYIKoZIzj0EAwMwNzEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MR4wHAYDVQQDExVzaWdzdG9yZS1pbnRlcm1lZGlhdGUwHhcNMjYxMTI5MTk1OTI4WhcNMjYxMTI5MjAwOTI4WjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE02i2Nf2PNUXF0Ks6hloCk41PFRxcGrV12DdYmwNYZFZAnGyicINMJuNYwhThKjWBeIH3uNiMVHQo4sGo3oRZ5qOCBhMwggYPMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHSMEGDAWgBTf0+nPViQRlvmo2OkoVaLGLhhkPzB3BgNVHREBAf8EbTBrhmlodHRwczovL2dpdGh1Yi5jb20vZnJlZWxlbnNhcHAvZnJlZWxlbnMtbWFya2V0cGxhY2UvLmdpdGh1Yi93b3JrZmxvd3MvYnVpbGQtZXh0ZW5zaW9ucy55YW1sQHJlZnMvaGVhZHMvdjEwOQYKKwYBBAGDvzABAQQraHR0cHM6Ly90b2tlbi5hY3Rpb25zLmdpdGh1YnVzZXJjb250ZW50LmNvbTASBgorBgEEAYO/MAECBARwdXNoMDYGCisGAQQBg78wAQMEKDliMDhjZTRiMzIyZDc2N2E1NzdkZjI2Njc1ZjZhYjhkNjkxZTM2MTkwIwYKKwYBBAGDvzABBAQVQnVpbGQgZXh0ZW5zaW9ucy5qc29uMC4GCisGAQQBg78wAQUEIGZyZWVsZW5zYXBwL2ZyZWVsZW5zLW1hcmtldHBsYWNlMBsGCisGAQQBg78wAQYEDXJlZnMvaGVhZHMvdjEwOwYKKwYBBAGDvzABCAQtDCtodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tMHkGCisGAQQBg78wAQkEawxpaHR0cHM6Ly9naXRodWIuY29tL2ZyZWVsZW5zYXBwL2ZyZWVsZW5zLW1hcmtldHBsYWNlLy5naXRodWIvd29ya2Zsb3dzL2J1aWxkLWV4dGVuc2lvbnMueWFtbEByZWZzL2hlYWRzL3YxMDgGCisGAQQBg78wAQoEKgwoOWIwOGNlNGIzMjJkNzY3YTU3N2RmMjY2NzVmNmFiOGQ2OTFlMzYxOTAdBgorBgEEAYO/MAELBA8MDWdpdGh1Yi1ob3N0ZWQwQwYKKwYBBAGDvzABDAQ1DDNodHRwczovL2dpdGh1Yi5jb20vZnJlZWxlbnNhcHAvZnJlZWxlbnMtbWFya2V0cGxhY2UwOAYKKwYBBAGDvzABDQQqDCg5YjA4Y2U0YjMyMmQ3NjdhNTc3ZGYyNjY3NWY2YWI4ZDY5MWUzNjE5MB0GCisGAQQBg78wAQ4EDwwNcmVmcy9oZWFkcy92MTAaBgorBgEEAYO/MAEPBAwMCjExOTIxMjE5NjYwLgYKKwYBBAGDvzABEAQgDB5odHRwczovL2dpdGh1Yi5jb20vZnJlZWxlbnNhcHAwGQYKKwYBBAGDvzABEQQLDAkxNzIwMzg5OTgweQYKKwYBBAGDvzABEgRrDGlodHRwczovL2dpdGh1Yi5jb20vZnJlZWxlbnNhcHAvZnJlZWxlbnMtbWFya2V0cGxhY2UvLmdpdGh1Yi93b3JrZmxvd3MvYnVpbGQtZXh0ZW5zaW9ucy55YW1sQHJlZnMvaGVhZHMvdjEwOAYKKwYBBAGDvzABEwQqDCg5YjA4Y2U0YjMyMmQ3NjdhNTc3ZGYyNjY3NWY2YWI4ZDY5MWUzNjE5MBQGCisGAQQBg78wARQEBgwEcHVzaDBnBgorBgEEAYO/MAEVBFkMV2h0dHBzOi8vZ2l0aHViLmNvbS9mcmVlbGVuc2FwcC9mcmVlbGVucy1tYXJrZXRwbGFjZS9hY3Rpb25zL3J1bnMvNDYzMDM3NzA0NjAvYXR0ZW1wdHMvMTAWBgorBgEEAYO/MAEWBAgMBnB1YmxpYzAZBgorBgEEAYO/MAEXBAsMCWF1dG9tYXRlZDBLBgorBgEEAYO/MAEYBD0MO3JlcG86ZnJlZWxlbnNhcHAvZnJlZWxlbnMtbWFya2V0cGxhY2U6ZW52aXJvbm1lbnQ6YXV0b21hdGVkMIGKBgorBgEEAdZ5AgQCBHwEegB4AHYA3T0wasbHETJjGR4cmWc3AqJKXrjePK3/h4pygC8p7o4AAAGiKOQgiAAABAMARzBFAiEA+F9jJzrxDfDphHCHJeQ4zcIdlAjNf1TOsXT8JRR1dLoCIA4qbBPq0ynktr1wVXfevbb70EZYtFa61yEUW5nRyc+hMAoGCCqGSM49BAMDA2kAMGYCMQCx2oAZqbHNsiSI2XMijTrqMdaJwTceLJ/IwqQP4xHGDG6g3CLfUdXxzsaEDNsMTTkCMQCoQcz9HkNUTp7+PELq0H4+U9haNwPQ25ywBKdlO4FL0MR9TbeUVs43nv+ESVyj6So="
+      },
+      "tlogEntries": [
+        {
+          "logIndex": "4182941532",
+          "logId": {
+            "keyId": "wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0="
+          },
+          "kindVersion": {
+            "kind": "dsse",
+            "version": "0.0.1"
+          },
+          "integratedTime": "1795982369",
+          "inclusionPromise": {
+            "signedEntryTimestamp": "MEUCIDfr9Kf/R0rCkTdo6HFwiBjAsYUCtzKroThBF+dwrmGvAiEAsg0UkNkiXMzii2A+2Zlx8/fN/YMs8j6uQFi9qj9ebAI="
+          },
+          "inclusionProof": {
+            "logIndex": "4061037270",
+            "rootHash": "bGBuvPcFO71yG05P08JAbEKAzRCUP0B4lDNNY0uh/e4=",
+            "treeSize": "4061037285",
+            "hashes": [
+              "9CQJuRJMML6ECvzXn8lG7Auap4S55kzhgylryw46iYE=",
+              "M30b0/BWaKezlUgVDCRyFAIecUfJ/4zyCCGoOYmfBio=",
+              "besH//mcUJBrQYUYmisWMwb+S7qBFAXDDvqFIanYq2Q=",
+              "71OyY1PXReYI5qX0bPaRHSUUIOeDNsPCVf/nXtrC0sQ=",
+              "umvNt/B0a7kZaS+YKFsAbKVJRU8zbaCqxPbt+P1pkNU=",
+              "jobDkBsKXBVwwEUIu7T/wZ2TJghfa2w3rZOXaSSklJU=",
+              "jhspXKxCCL2j/SCllliSBbTLfs8C2zHuITcjusPMi2A=",
+              "6lw/72vQZOC6QUNhXQub1K7kX8IHGWTFeH2/GkUPM4I=",
+              "pbuenGI6iVFLFqXmWZiEiamCfDc8NM8zRAMDkzdg2bA=",
+              "q3NAgzXcNQMjGaCWvf/aYsggzoqrYUGzmyoQT3h09aQ=",
+              "UVduVFzTxcX0JeblGbAwn+5RiQAFvnFXApwSn5GhE0U=",
+              "VqMGQoJPUIxmlcd1nsKZxZAEUDcgy3B7Lx2tV969fqg=",
+              "vYzBcPCJAe5/DJy0YSSyDSB0sHBmpQZTlgSfnbcJiB8=",
+              "i+ZB2k3PXa989mwbw7tG7Q+SZZYjxAz8HG5HtIqcsqM=",
+              "yznKUifjcNgdsio4X7Umz1O2L3z0M+cVcIDsnwwhJ/c=",
+              "k0+Z1T6dI0Tgluh54oO/hnxtuoW22MqFIjVTPYeUJGU=",
+              "1DaDKzrCNNBhmSdY5vFjz+NpAmxmYfYEgBCdPLrMP1A=",
+              "xH/DCseLHr9eKoYT8qsORZK7zVdEGYWHuVtsVrD95wY="
+            ],
+            "checkpoint": {
+              "envelope": "rekor.sigstore.dev - 1193050959916656506\n4061037285\nbGBuvPcFO71yG05P08JAbEKAzRCUP0B4lDNNY0uh/e4=\n\n— rekor.sigstore.dev wNI9ajBEAiAb7x1L21FOGgN11brI4OKlcIpkWV6krWKDpI+19mP7xAIgNUwcJ2xA6FWCI08n/pc6JNZz/Z1/vKBiUtjVowamMxY=\n"
+            }
+          },
+          "canonicalizedBody": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiZHNzZSIsInNwZWMiOnsiZW52ZWxvcGVIYXNoIjp7ImFsZ29yaXRobSI6InNoYTI1NiIsInZhbHVlIjoiZjc5NmNjZGQ4MjIyOTNiM2JiYTVjZDA4OTQwOTllNDlmZWMxZGE1YWJmNzA3YzZmOGM2OTI3OGI1ZDlmYWNlMCJ9LCJwYXlsb2FkSGFzaCI6eyJhbGdvcml0aG0iOiJzaGEyNTYiLCJ2YWx1ZSI6IjJjMDc4MTAyNzdjOTlhZTMxNGE3ZjcxNzFkNzI4YjcxNTg5OWQ4Yjk0Yzc4MGUwNTY4Y2VmMTFjYmM4YmEzNGEifSwic2lnbmF0dXJlcyI6W3sic2lnbmF0dXJlIjoiTUVZQ0lRRE9sSnAwekFIOW14M2FUTWpkU001RnhndXdKZ2d3aVZhaVRPZHhmQjR0OXdJaEFKSHhvNFErd1hKMjlwclVaL1V4MlVueWczcy9Ka29ORkZlWTd3dHpQbSt4IiwidmVyaWZpZXIiOiJMUzB0TFMxQ1JVZEpUaUJEUlZKVVNVWkpRMEZVUlMwdExTMHRDazFKU1VoaWVrTkRRblpUWjBGM1NVSkJaMGxWUldFNFUycGhaREowZDBSblQxVkRVbWxMUkRRclpWcElWRWxSZDBObldVbExiMXBKZW1vd1JVRjNUWGNLVG5wRlZrMUNUVWRCTVZWRlEyaE5UV015Ykc1ak0xSjJZMjFWZFZwSFZqSk5ValIzU0VGWlJGWlJVVVJGZUZaNllWZGtlbVJIT1hsYVV6RndZbTVTYkFwamJURnNXa2RzYUdSSFZYZElhR05PVFdwWmVFMVVTVFZOVkdzeFQxUkpORmRvWTA1TmFsbDRUVlJKTlUxcVFYZFBWRWswVjJwQlFVMUdhM2RGZDFsSUNrdHZXa2w2YWpCRFFWRlpTVXR2V2tsNmFqQkVRVkZqUkZGblFVVXdNbWt5VG1ZeVVFNVZXRVl3UzNNMmFHeHZRMnMwTVZCR1VuaGpSM0pXTVRKRVpGa0tiWGRPV1ZwR1drRnVSM2xwWTBsT1RVcDFUbGwzYUZSb1MycFhRbVZKU0ROMVRtbE5Wa2hSYnpSelIyOHpiMUphTlhGUFEwSm9UWGRuWjFsUVRVRTBSd3BCTVZWa1JIZEZRaTkzVVVWQmQwbElaMFJCVkVKblRsWklVMVZGUkVSQlMwSm5aM0pDWjBWR1FsRmpSRUY2UVdaQ1owNVdTRk5OUlVkRVFWZG5RbFJtQ2pBcmJsQldhVkZTYkhadGJ6SlBhMjlXWVV4SFRHaG9hMUI2UWpOQ1owNVdTRkpGUWtGbU9FVmlWRUp5YUcxc2IyUklVbmRqZW05MlRESmtjR1JIYURFS1dXazFhbUl5TUhaYWJrcHNXbGQ0YkdKdVRtaGpTRUYyV201S2JGcFhlR3hpYmsxMFlsZEdlV0V5VmpCalIzaG9XVEpWZGt4dFpIQmtSMmd4V1drNU13cGlNMHB5V20xNGRtUXpUWFpaYmxad1lrZFJkRnBZYURCYVZ6VjZZVmM1ZFdONU5UVlpWekZ6VVVoS2JGcHVUWFpoUjFab1draE5kbVJxUlhkUFVWbExDa3QzV1VKQ1FVZEVkbnBCUWtGUlVYSmhTRkl3WTBoTk5reDVPVEJpTW5Sc1ltazFhRmt6VW5CaU1qVjZURzFrY0dSSGFERlpibFo2V2xoS2FtSXlOVEFLV2xjMU1FeHRUblppVkVGVFFtZHZja0puUlVWQldVOHZUVUZGUTBKQlVuZGtXRTV2VFVSWlIwTnBjMGRCVVZGQ1p6YzRkMEZSVFVWTFJHeHBUVVJvYWdwYVZGSnBUWHBKZVZwRVl6Sk9Na1V4VG5wa2ExcHFTVEpPYW1NeFdtcGFhRmxxYUd0T2FtdDRXbFJOTWsxVWEzZEpkMWxMUzNkWlFrSkJSMFIyZWtGQ0NrSkJVVlpSYmxad1lrZFJaMXBZYURCYVZ6VjZZVmM1ZFdONU5YRmpNamwxVFVNMFIwTnBjMGRCVVZGQ1p6YzRkMEZSVlVWSlIxcDVXbGRXYzFwWE5Yb0tXVmhDZDB3eVdubGFWMVp6V2xjMWVreFhNV2hqYlhSc1pFaENjMWxYVG14TlFuTkhRMmx6UjBGUlVVSm5OemgzUVZGWlJVUllTbXhhYmsxMllVZFdhQXBhU0UxMlpHcEZkMDkzV1V0TGQxbENRa0ZIUkhaNlFVSkRRVkYwUkVOMGIyUklVbmRqZW05MlRETlNkbUV5Vm5WTWJVWnFaRWRzZG1KdVRYVmFNbXd3Q21GSVZtbGtXRTVzWTIxT2RtSnVVbXhpYmxGMVdUSTVkRTFJYTBkRGFYTkhRVkZSUW1jM09IZEJVV3RGWVhkNGNHRklVakJqU0UwMlRIazVibUZZVW04S1pGZEpkVmt5T1hSTU1scDVXbGRXYzFwWE5YcFpXRUozVERKYWVWcFhWbk5hVnpWNlRGY3hhR050ZEd4a1NFSnpXVmRPYkV4NU5XNWhXRkp2WkZkSmRncGtNamw1WVRKYWMySXpaSHBNTWtveFlWZDRhMHhYVmpSa1IxWjFZekpzZG1KdVRYVmxWMFowWWtWQ2VWcFhXbnBNTW1oc1dWZFNla3d6V1hoTlJHZEhDa05wYzBkQlVWRkNaemM0ZDBGUmIwVkxaM2R2VDFkSmQwOUhUbXhPUjBsNlRXcEthMDU2V1ROWlZGVXpUakpTYlUxcVdUSk9lbFp0VG0xR2FVOUhVVElLVDFSR2JFMTZXWGhQVkVGa1FtZHZja0puUlVWQldVOHZUVUZGVEVKQk9FMUVWMlJ3WkVkb01WbHBNVzlpTTA0d1dsZFJkMUYzV1V0TGQxbENRa0ZIUkFwMmVrRkNSRUZSTVVSRVRtOWtTRkozWTNwdmRrd3laSEJrUjJneFdXazFhbUl5TUhaYWJrcHNXbGQ0YkdKdVRtaGpTRUYyV201S2JGcFhlR3hpYmsxMENtSlhSbmxoTWxZd1kwZDRhRmt5VlhkUFFWbExTM2RaUWtKQlIwUjJla0ZDUkZGUmNVUkRaelZaYWtFMFdUSlZNRmxxVFhsTmJWRXpUbXBrYUU1VVl6TUtXa2RaZVU1cVdUTk9WMWt5V1ZkSk5GcEVXVFZOVjFWNlRtcEZOVTFDTUVkRGFYTkhRVkZSUW1jM09IZEJVVFJGUkhkM1RtTnRWbTFqZVRsdldsZEdhd3BqZVRreVRWUkJZVUpuYjNKQ1owVkZRVmxQTDAxQlJWQkNRWGROUTJwRmVFOVVTWGhOYWtVMVRtcFpkMHhuV1V0TGQxbENRa0ZIUkhaNlFVSkZRVkZuQ2tSQ05XOWtTRkozWTNwdmRrd3laSEJrUjJneFdXazFhbUl5TUhaYWJrcHNXbGQ0YkdKdVRtaGpTRUYzUjFGWlMwdDNXVUpDUVVkRWRucEJRa1ZSVVV3S1JFRnJlRTU2U1hkTmVtYzFUMVJuZDJWUldVdExkMWxDUWtGSFJIWjZRVUpGWjFKeVJFZHNiMlJJVW5kamVtOTJUREprY0dSSGFERlphVFZxWWpJd2RncGFia3BzV2xkNGJHSnVUbWhqU0VGMldtNUtiRnBYZUd4aWJrMTBZbGRHZVdFeVZqQmpSM2hvV1RKVmRreHRaSEJrUjJneFdXazVNMkl6U25KYWJYaDJDbVF6VFhaWmJsWndZa2RSZEZwWWFEQmFWelY2WVZjNWRXTjVOVFZaVnpGelVVaEtiRnB1VFhaaFIxWm9Xa2hOZG1ScVJYZFBRVmxMUzNkWlFrSkJSMFFLZG5wQlFrVjNVWEZFUTJjMVdXcEJORmt5VlRCWmFrMTVUVzFSTTA1cVpHaE9WR016V2tkWmVVNXFXVE5PVjFreVdWZEpORnBFV1RWTlYxVjZUbXBGTlFwTlFsRkhRMmx6UjBGUlVVSm5OemgzUVZKUlJVSm5kMFZqU0ZaNllVUkNia0puYjNKQ1owVkZRVmxQTDAxQlJWWkNSbXROVmpKb01HUklRbnBQYVRoMkNsb3liREJoU0ZacFRHMU9kbUpUT1cxamJWWnNZa2RXZFdNeVJuZGpRemx0WTIxV2JHSkhWblZqZVRGMFdWaEtjbHBZVW5kaVIwWnFXbE01YUZrelVuQUtZakkxZWt3elNqRmliazEyVGtSWmVrMUVUVE5PZWtFd1RtcEJkbGxZVWpCYVZ6RjNaRWhOZGsxVVFWZENaMjl5UW1kRlJVRlpUeTlOUVVWWFFrRm5UUXBDYmtJeFdXMTRjRmw2UVZwQ1oyOXlRbWRGUlVGWlR5OU5RVVZZUWtGelRVTlhSakZrUnpsMFdWaFNiRnBFUWt4Q1oyOXlRbWRGUlVGWlR5OU5RVVZaQ2tKRU1FMVBNMHBzWTBjNE5scHVTbXhhVjNoc1ltNU9hR05JUVhaYWJrcHNXbGQ0YkdKdVRYUmlWMFo1WVRKV01HTkhlR2haTWxVMldsYzFNbUZZU25ZS1ltMHhiR0p1VVRaWldGWXdZakl4YUdSSFZtdE5TVWRMUW1kdmNrSm5SVVZCWkZvMVFXZFJRMEpJZDBWbFowSTBRVWhaUVROVU1IZGhjMkpJUlZSS2FncEhValJqYlZkak0wRnhTa3RZY21wbFVFc3pMMmcwY0hsblF6aHdOMjgwUVVGQlIybExUMUZuYVVGQlFVSkJUVUZTZWtKR1FXbEZRU3RHT1dwS2VuSjRDa1JtUkhCb1NFTklTbVZSTkhwalNXUnNRV3BPWmpGVVQzTllWRGhLVWxJeFpFeHZRMGxCTkhGaVFsQnhNSGx1YTNSeU1YZFdXR1psZG1KaU56QkZXbGtLZEVaaE5qRjVSVlZYTlc1U2VXTXJhRTFCYjBkRFEzRkhVMDAwT1VKQlRVUkJNbXRCVFVkWlEwMVJRM2d5YjBGYWNXSklUbk5wVTBreVdFMXBhbFJ5Y1FwTlpHRktkMVJqWlV4S0wwbDNjVkZRTkhoSVIwUkhObWN6UTB4bVZXUlllSHB6WVVWRVRuTk5WRlJyUTAxUlEyOVJZM281U0d0T1ZWUndOeXRRUlV4eENqQklOQ3RWT1doaFRuZFFVVEkxZVhkQ1MyUnNUelJHVERCTlVqbFVZbVZWVm5NME0yNTJLMFZUVm5scU5sTnZQUW90TFMwdExVVk9SQ0JEUlZKVVNVWkpRMEZVUlMwdExTMHRDZz09In1dfX0="
+        }
+      ],
+      "timestampVerificationData": {}
+    },
+    "dsseEnvelope": {
+      "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiZXh0ZW5zaW9ucy51bnNpZ25lZC5qc29uIiwiZGlnZXN0Ijp7InNoYTI1NiI6IjZmM2U4Yjc3ODhkZjk0YmZkNTY2NDU0ZWI4ZDIxM2ZjY2JmNThlMmU4YWRmZjY0MzE0MTcwMDRiMjU3OWRkMzUifX1dLCJwcmVkaWNhdGVUeXBlIjoiaHR0cHM6Ly9zbHNhLmRldi9wcm92ZW5hbmNlL3YxIiwicHJlZGljYXRlIjp7ImJ1aWxkRGVmaW5pdGlvbiI6eyJidWlsZFR5cGUiOiJodHRwczovL2FjdGlvbnMuZ2l0aHViLmlvL2J1aWxkdHlwZXMvd29ya2Zsb3cvdjEiLCJleHRlcm5hbFBhcmFtZXRlcnMiOnsid29ya2Zsb3ciOnsicmVmIjoicmVmcy9oZWFkcy92MSIsInJlcG9zaXRvcnkiOiJodHRwczovL2dpdGh1Yi5jb20vZnJlZWxlbnNhcHAvZnJlZWxlbnMtbWFya2V0cGxhY2UiLCJwYXRoIjoiLmdpdGh1Yi93b3JrZmxvd3MvYnVpbGQtZXh0ZW5zaW9ucy55YW1sIn19LCJpbnRlcm5hbFBhcmFtZXRlcnMiOnsiZ2l0aHViIjp7ImV2ZW50X25hbWUiOiJwdXNoIiwicmVwb3NpdG9yeV9pZCI6IjExOTIxMjE5NjYiLCJyZXBvc2l0b3J5X293bmVyX2lkIjoiMTcyMDM4OTk4IiwicnVubmVyX2Vudmlyb25tZW50IjoiZ2l0aHViLWhvc3RlZCJ9fSwicmVzb2x2ZWREZXBlbmRlbmNpZXMiOlt7InVyaSI6ImdpdCtodHRwczovL2dpdGh1Yi5jb20vZnJlZWxlbnNhcHAvZnJlZWxlbnMtbWFya2V0cGxhY2VAcmVmcy9oZWFkcy92MSIsImRpZ2VzdCI6eyJnaXRDb21taXQiOiI5YjA4Y2U0YjMyMmQ3NjdhNTc3ZGYyNjY3NWY2YWI4ZDY5MWUzNjE5In19XX0sInJ1bkRldGFpbHMiOnsiYnVpbGRlciI6eyJpZCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9mcmVlbGVuc2FwcC9mcmVlbGVucy1tYXJrZXRwbGFjZS8uZ2l0aHViL3dvcmtmbG93cy9idWlsZC1leHRlbnNpb25zLnlhbWxAcmVmcy9oZWFkcy92MSJ9LCJtZXRhZGF0YSI6eyJpbnZvY2F0aW9uSWQiOiJodHRwczovL2dpdGh1Yi5jb20vZnJlZWxlbnNhcHAvZnJlZWxlbnMtbWFya2V0cGxhY2UvYWN0aW9ucy9ydW5zLzQ2MzAzNzcwNDYwL2F0dGVtcHRzLzEifX19fQ==",
+      "payloadType": "application/vnd.in-toto+json",
+      "signatures": [
+        {
+          "sig": "MEYCIQDOlJp0zAH9mx3aTMjdSM5FxguwJggwiVaiTOdxfB4t9wIhAJHxo4Q+wXJ29prUZ/Ux2Unyg3s/JkoNFFeY7wtzPm+x"
+        }
+      ]
+    }
+  }
 }
