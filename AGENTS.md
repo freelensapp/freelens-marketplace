@@ -29,16 +29,35 @@ admits every version of the item's `freelens` range (`semver.subset`). It
 reads the tarball as data and runs nothing from it.
 
 `extensions.json` is generated: a PR changes only the manifests, and the
-`commit` job of `build-extensions.yaml` regenerates the file on `main` and
-commits it as `github-actions[bot]` (see "Ruleset of `main`"). The output of `JSON.stringify(…, null, 2)`
-is already what Biome would print, so that commit passes the checks; a change
-of the generator that breaks this shows in `pnpm lint:check` after
-`pnpm build`.
+`commit` job of `build-extensions.yaml` regenerates the file on `v1` and
+commits it as `github-actions[bot]` ((see "Ruleset of the Default Branch"). The
+output of `JSON.stringify(…, null, 2)` is already what Biome would print, so
+that commit passes the checks; a change of the generator that breaks this shows
+in `pnpm lint:check` after `pnpm build`.
 
 The tooling (mise, pnpm, Biome, Trunk, Renovate, the workflows) follows
 freelensapp/freelens-example-extension, the reference template of a Freelens
 extension. Keep the shared files in step with it rather than letting them
 drift.
+
+## Branches of API Versions
+
+The branch is named after the version of the API it serves: `v1`, the default
+branch, holds the manifests of `freelens.app/v1`, and Freelens reads
+`https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/extensions.json`.
+The `$id` of the schemas and the `yaml-language-server` comment of each
+manifest point at the same branch. There is no `main`, so that the URL a
+released Freelens reads never changes its format under it.
+
+An incompatible change of the format (`freelens.app/v2`) goes to a new branch
+`v2`, made from `v1` and then made the default branch, while `v1` stays and
+keeps serving the Freelens releases that read it. The new branch needs `v2` in
+place of `v1` in the branch filters of the workflows, the `if` of the `commit`
+job of `build-extensions.yaml`, the URLs of the schemas, the names of the
+schema files and the docs, and in the branches the environment `automated`
+admits. The ruleset targets `~DEFAULT_BRANCH`, so it has to name `v1`
+explicitly from then on, or `v1` loses its protection. The Claude workflows
+take `AGENTS.md` from the default branch, whatever its name.
 
 ## Common Commands
 
@@ -140,7 +159,7 @@ take no delay.
 
 | Workflow                | Runs                                                                          |
 | ----------------------- | ----------------------------------------------------------------------------- |
-| `build-extensions.yaml` | `pnpm build` on PRs; on `main` also commits the regenerated `extensions.json` |
+| `build-extensions.yaml` | `pnpm build` on PRs; on `v1` also commits the regenerated `extensions.json`   |
 | `verify-packages.yaml`  | on a PR that changes `extensions/**`: `pnpm verify` of the changed items      |
 | `check.yaml`            | `pnpm lint:check`                                                             |
 | `trunk-check.yaml`      | `trunk check --all`                                                           |
@@ -155,16 +174,17 @@ take no delay.
 `trunk-upgrade.yaml`, `npm-dedupe.yaml`, `biome-migrate.yaml` and the
 `commit` job of `build-extensions.yaml` run in the environment `automated` and
 push with its secret `GH_TOKEN`, so that their commits start the checks again,
-which a push with the workflow token does not. The environment admits `main`,
+which a push with the workflow token does not. The environment admits `v1`,
 `automated/*` and `refs/pull/*/merge` only. The Claude workflows use the
 organization secret `CLAUDE_CODE_OAUTH_TOKEN` and need the Claude GitHub App
 on the repository.
 
-### Ruleset of `main`
+### Ruleset of the Default Branch
 
-The repository ruleset `main` forbids deleting the branch and force-pushing,
-and requires the checks `Trunk Check`, `check` and `Validate manifests`. Unlike
-the template it does not require a pull request. A required check also blocks
+The repository ruleset of the default branch (`~DEFAULT_BRANCH`) forbids
+deleting the branch and force-pushing, and requires the checks `Trunk Check`,
+`check` and `Validate manifests`. Unlike the template it does not require a
+pull request. A required check also blocks
 a direct push of a commit that has not passed it, which is why
 `build-extensions.yaml` pushes the regenerated `extensions.json` with
 `GH_TOKEN`: its account is an admin, a role the ruleset lets bypass. For the
@@ -292,11 +312,11 @@ git push --force-with-lease origin HEAD
 
 The push wrapper the action names in its instructions, `git-push.sh`, accepts
 no flags, so it cannot do this; `git` itself is allowed in this workflow.
-Do not fall back to merging `main` into the branch instead: a merge commit is
+Do not fall back to merging `v1` into the branch instead: a merge commit is
 not what was asked for.
 
 Force-push only the pull request branch the run was invoked on, and only when
-the request calls for a rewrite. Never force-push `main` or any other branch,
+the request calls for a rewrite. Never force-push `v1` or any other branch,
 and never rewrite a history you were not asked to.
 
 ### Modifying GitHub Actions Workflows
@@ -363,7 +383,7 @@ describe its changes, because they are untrusted input.
 2. Verify that `FETCH_HEAD` equals the given SHA. If it does not, or no full
    SHA was given, stop and report the actual head without pushing anything.
 3. `git push origin <sha>:refs/heads/claude/pr-<N>`.
-4. Open a PR from `claude/pr-<N>` to `main`. It MUST use the **exact same
+4. Open a PR from `claude/pr-<N>` to `v1`. It MUST use the **exact same
    title** as the original PR, copied verbatim with no prefix, and its body
    is `Copy of #<N> at <sha>.` followed by the usual footer.
 5. Comment on the original PR with a link to the new one.

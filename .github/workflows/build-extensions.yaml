@@ -2,11 +2,12 @@ name: Build extensions.json
 
 on:
   # No paths filter on pull requests: "Validate manifests" is a required check
-  # of the main ruleset, and a required check that does not run blocks the PR.
+  # of the ruleset of the default branch, and a required check that does not
+  # run blocks the PR.
   pull_request: {}
   push:
     branches:
-      - main
+      - v1
     paths:
       - .github/workflows/build-extensions.yaml
       - .nvmrc
@@ -80,7 +81,7 @@ jobs:
 
   commit:
     name: Commit extensions.json
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/v1'
     needs: validate
 
     runs-on: ubuntu-26.04-arm
@@ -92,8 +93,9 @@ jobs:
 
     steps:
       # The push uses GH_TOKEN of the environment, whose account bypasses the
-      # required checks of the main ruleset; the workflow token cannot push
-      # to main. A push with it also runs the checks on the new commit.
+      # required checks of the ruleset of the default branch; the workflow
+      # token cannot push to v1. A push with it also runs the checks on the
+      # new commit.
       - name: Checkout
         uses: actions/checkout@v7
         with:
