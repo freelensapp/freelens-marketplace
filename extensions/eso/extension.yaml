@@ -39,7 +39,7 @@ spec:
   tier: official
   package: "@freelensapp/eso-extension"
   versions:
-  - version: 2.3.1
+  - version: 2.3.2
     freelens: ^2.0.0
   homepage: https://github.com/freelensapp/freelens-eso-extension
   repository: https://github.com/freelensapp/freelens-eso-extension
