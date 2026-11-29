@@ -8,6 +8,10 @@ directory under `extensions/`. The manifests are validated against JSON
 Schemas and generate `extensions.json`, a `MarketplaceExtensionList` that
 Freelens reads.
 
+The branch is named after the version of the API: `v1` holds the manifests
+of `freelens.app/v1`, and Freelens reads the list of that version from
+<https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/extensions.json>.
+
 To add or update an extension, see [docs/extensions.md](docs/extensions.md).
 
 ## Layout
@@ -27,7 +31,7 @@ To add or update an extension, see [docs/extensions.md](docs/extensions.md).
 <!-- biome-ignore format: indentless sequences, as in the manifests -->
 
 ```yaml
-# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/schemas/marketplace-extension-v1.schema.json
 apiVersion: freelens.app/v1
 kind: MarketplaceExtension
 metadata:
@@ -54,7 +58,7 @@ with `url` and `integrity` from that tarball.
 - **Validate manifests** (`build-extensions.yaml`, `pnpm build`): checks every
   manifest offline, against the schema and the rules of
   [docs/extensions.md](docs/extensions.md), and the generated list against its
-  schema. On `main`, it also commits the regenerated `extensions.json`.
+  schema. On `v1`, it also commits the regenerated `extensions.json`.
 - **Verify packages** (`verify-packages.yaml`, `pnpm verify`): on a pull
   request that changes `extensions/`, downloads the package of every added or
   changed item of `versions`, from npm or from its `url`, and checks its
@@ -76,7 +80,7 @@ pnpm build
 
 `pnpm build` validates the manifests and regenerates `extensions.json`.
 `pnpm verify` downloads and checks the packages of every item, or with
-`pnpm verify --base main` those that `main` lacks.
+`pnpm verify --base v1` those that `v1` lacks.
 
 Before opening a PR, check and fix the formatting:
 

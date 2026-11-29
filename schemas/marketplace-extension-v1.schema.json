@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/freelensapp/freelens-marketplace/main/schemas/marketplace-extension-v1.schema.json",
+  "$id": "https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/schemas/marketplace-extension-v1.schema.json",
   "title": "Freelens marketplace extension",
   "description": "An entry of the Freelens marketplace, apiVersion freelens.app/v1",
   "type": "object",

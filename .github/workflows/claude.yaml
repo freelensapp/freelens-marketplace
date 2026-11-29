@@ -11,7 +11,7 @@
 # Claude pushes commits via its own GitHub App token (independent of workflow
 # permissions). It is constrained by its system prompt to only push to the PR
 # branch it was invoked on. For defense in depth, enable branch protection
-# rules on the main branch (require PR + approvals).
+# rules on the default branch (require PR + approvals).
 #
 # Untrusted input:
 #   - Only the triggering text (the comment, the review, or the body of an
@@ -380,7 +380,7 @@ jobs:
       - name: Use the latest AGENTS.md
         shell: bash
         run: |
-          git fetch --no-tags "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" main
+          git fetch --no-tags "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" "$DEFAULT_BRANCH"
           git show FETCH_HEAD:AGENTS.md > /tmp/AGENTS.md 2>/dev/null || touch /tmp/AGENTS.md
           if [ "$IS_FORK" = "true" ]; then
             cat >> /tmp/AGENTS.md <<'EOF'
@@ -401,6 +401,7 @@ jobs:
           fi
         env:
           IS_FORK: ${{ needs.parse.outputs.is-fork }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 
       - name: Run Claude Code
         if: needs.parse.outputs.is-fork != 'true'
