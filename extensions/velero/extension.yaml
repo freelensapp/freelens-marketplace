@@ -46,9 +46,9 @@ spec:
   tier: official
   package: "@freelensapp/velero-extension"
   versions:
-  - version: 1.0.0
+  - version: 1.0.1
     freelens: ^2.0.0
-    sha256: 4c23d228a8e280c952c1e0f38e2019ebf14b07225ee58e3f2df5fb6f263c0453
+    sha256: dd2db3a47311d8480d9e390255bd49f8fc2c82e0d6c4b86f4a917ba920fae09d
   homepage: https://github.com/freelensapp/freelens-velero-extension
   repository: https://github.com/freelensapp/freelens-velero-extension
   license: MIT
