@@ -39,6 +39,8 @@ spec:
   versions:
   - version: 2.1.0
     freelens: ^2.1.0
+    sha256: 119e80654e2aae1497f2eba4367a18b67dff8fa554c12eda2c9a86521c3bdd8b
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-keda-extension
   repository: https://github.com/freelensapp/freelens-keda-extension
   license: MIT

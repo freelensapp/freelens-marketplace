@@ -31,6 +31,8 @@ spec:
   versions:
   - version: 2.4.0
     freelens: ^2.0.0
+    sha256: 94177f1e3d285405bc2b65fe2d70fde93dd5962c3aeea8180761b58b827868a4
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-karpenter-extension
   repository: https://github.com/freelensapp/freelens-karpenter-extension
   license: MIT

@@ -42,6 +42,8 @@ spec:
   versions:
   - version: 2.1.0
     freelens: ^2.0.0
+    sha256: 37fccaca01c827d653561cfe8b84bac0d36b9a9b35c81b7e37e52423ff1af108
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-sveltos-extension
   repository: https://github.com/freelensapp/freelens-sveltos-extension
   license: MIT

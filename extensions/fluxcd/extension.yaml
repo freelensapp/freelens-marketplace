@@ -31,6 +31,8 @@ spec:
   versions:
   - version: 6.2.0
     freelens: ^2.0.0
+    sha256: a6031c00b344537f1c7a053750e0897a2ffee5a97de7b6e54a5067922b736494
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-fluxcd-extension
   repository: https://github.com/freelensapp/freelens-fluxcd-extension
   license: MIT

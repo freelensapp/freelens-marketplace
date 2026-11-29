@@ -1,0 +1,100 @@
+name: Automated sha256 update
+
+# Renovate bumps the version of the first item of versions but cannot compute
+# the sha256 of its tarball, which keeps the digest of the old version. This
+# workflow replaces it on the Renovate branch, from the tarball on npm checked
+# against its dist.integrity, and verifies the provenance the item claims, so
+# that the bump and its digest land in one pull request.
+on:
+  pull_request:
+    branches:
+      - v1
+    paths:
+      - .github/workflows/sha256-update.yaml
+      - extensions/**
+
+permissions:
+  attestations: read
+  contents: read
+
+jobs:
+  sha256-update:
+    name: sha256 update
+
+    # Only branches of this repository qualify, never a fork's.
+    if: startsWith(github.head_ref, 'renovate/') && github.event.pull_request.head.repo.full_name == github.repository
+
+    runs-on: ubuntu-26.04-arm
+    environment: automated
+    timeout-minutes: 15
+
+    env:
+      MESSAGE: Update sha256 of the bumped versions
+
+    steps:
+      # The Renovate branch is checked out at its head rather than merged with
+      # v1, so that the manifests match the branch they are committed to. The
+      # full history, for the manifests of the base of the PR.
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          token: ${{ secrets.GH_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      # pnpm comes from mise, as Node no longer bundles Corepack from version 26.
+      # mise verifies the download against mise.lock.
+      - name: Set up mise
+        uses: jdx/mise-action@v5
+        with:
+          version: 2026.11.14 # datasource=github-releases depName=jdx/mise
+          install_args: pnpm
+
+      - name: Install pnpm dependencies
+        run: timeout 300 pnpm install --color=always --frozen-lockfile
+
+      # Only an item from npm is updated, whose tarball cannot be replaced.
+      - name: Update sha256
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm --color=always verify --base "$BASE_SHA" --update-sha256
+
+      - name: Check for changes
+        run: |-
+          if git diff --exit-code --stat; then
+            echo "changes=false" | tee -a "$GITHUB_ENV"
+          else
+            echo "changes=true" | tee -a "$GITHUB_ENV"
+          fi
+
+      # A run on a commit this job made must never find a digest to update
+      # again; if it does, committing once more would only loop.
+      - name: Refuse to update twice
+        if: env.changes == 'true'
+        run: |-
+          if [ "$(git log -1 --format=%s)" = "$MESSAGE" ]; then
+            echo "::error::sha256 still changes after its update was committed." >&2
+            exit 1
+          fi
+
+      # The push uses GH_TOKEN rather than the workflow token, so that it starts
+      # the checks again. If the branch moved meanwhile, the push is rejected as
+      # non-fast-forward, and the run on the newer commit takes over. The
+      # checkout of the head SHA leaves HEAD detached, so the push names the
+      # pull request branch.
+      - name: Commit and push to the pull request branch
+        if: env.changes == 'true'
+        uses: EndBug/add-and-commit@v11
+        with:
+          github_token: ${{ secrets.GH_TOKEN }}
+          default_author: github_actions
+          add: --update
+          message: ${{ env.MESSAGE }}
+          push: origin HEAD:refs/heads/${{ github.head_ref }}

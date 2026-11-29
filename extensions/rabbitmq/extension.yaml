@@ -43,6 +43,8 @@ spec:
   versions:
   - version: 1.0.0
     freelens: ^2.0.0
+    sha256: 380cb13befb13c94a813fc504b99fafdbd85bdcef6e4af43f32773ba1e4d5e0d
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-rabbitmq-extension
   repository: https://github.com/freelensapp/freelens-rabbitmq-extension
   license: MIT

@@ -11,6 +11,8 @@ spec:
   versions:
   - version: 2.1.0
     freelens: ^2.0.0
+    sha256: 7a97938bd5ec5bbd7433c4daf7a7843d143cd11875e310c525c9313da3fbb82b
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-agentbridge-extension
   repository: https://github.com/freelensapp/freelens-agentbridge-extension
   license: MIT

@@ -22,11 +22,47 @@ The checks of `pnpm build` are offline, as it is the required check
 unique names and packages, `versions` newest first and unique, a `freelens`
 range that admits Freelens 2.0.0 or newer (1.x has no marketplace), the order
 of the keys of an item, and the icon (an existing PNG, square, at least 128x128,
-at most 64 KiB). `scripts/verify-packages.mjs` (`pnpm verify`) needs npm and
-GitHub: it downloads the tarball of each item, checks its integrity, the
-`name` and `version` of its `package.json`, and that its `engines.freelens`
-admits every version of the item's `freelens` range (`semver.subset`). It
-reads the tarball as data and runs nothing from it.
+at most 64 KiB), and that `provenance: true` comes with a `repository` on
+github.com. `scripts/verify-packages.mjs` (`pnpm verify`) needs npm and
+GitHub: it downloads the tarball of each item, from npm checked against its
+`dist.integrity`, checks its `sha256`, the `name` and `version` of its
+`package.json`, and that its `engines.freelens` admits every version of the
+item's `freelens` range (`semver.subset`). It reads the tarball as data and
+runs nothing from it.
+
+`provenance: true` is checked with `gh attestation verify --repo` of the
+repository in `spec.repository`, which checks the signature, the
+transparency log, the digest and the repository the build ran in. A version
+from npm is checked against the Sigstore bundle npm publishes for it, which
+is signed over the SHA-512 of the tarball (`--bundle`, `--digest-alg
+sha512`); a `url` of a GitHub release against the attestations GitHub keeps.
+There is no field for which of the two: it follows from `url`. `gh` needs a
+token (`GH_TOKEN`) in CI.
+
+## Signature of the List
+
+`extensions.json` carries its own signature in `sigstoreBundle`: the
+attestation of the build provenance of the list without that field, as
+`JSON.stringify(list, null, 2)` prints it with a newline, made by the `commit`
+job of `build-extensions.yaml` with `actions/attest-build-provenance`.
+`scripts/index-signature.mjs` holds the text that is signed and the check;
+Freelens prints the same text from the parsed list and requires the identity
+`https://github.com/freelensapp/freelens-marketplace/.github/workflows/build-extensions.yaml@refs/heads/v1`,
+so renaming the workflow, the job's branch or the field, or changing how the
+text is printed, breaks every released Freelens that reads the list.
+
+The signature is embedded rather than published as a second file because
+`raw.githubusercontent.com` caches each file on its own, for minutes: a list
+and its signature fetched one after the other may come from two commits.
+
+Before it signs, the job verifies the items the previous list does not have
+(`pnpm verify --base-index extensions.json`), and takes the others as
+verified only when the previous list's own signature verifies, so the
+signature vouches for every `sha256` and `provenance` in the list, even when
+**Verify packages** of a PR failed or a manifest reached `v1` without a PR.
+`sign-extensions.mjs prepare` leaves the committed list alone when its signed
+text is unchanged, as a new signature would make a commit on every run. A
+run by hand (`workflow_dispatch`) verifies every item and signs again.
 
 `extensions.json` is generated: a PR changes only the manifests, and the
 `commit` job of `build-extensions.yaml` regenerates the file on `v1` and
@@ -98,11 +134,16 @@ custom manager for `extension.yaml` in `.renovaterc.json`, and only when that
 item comes from npm. It matches `package:` and the version separately and
 combines them (`matchStringsStrategy: combination`), because other fields lie
 between the two. `package:` is anchored at two spaces of indentation, a key of
-`spec`. The version matches only right after `versions:`, and only when the
-item ends after `freelens:`, so an item with `url:` is left alone. RE2 has no
-lookahead, so the pattern consumes the start of the next line and relies on
-the order of the keys of an item (`version`, `freelens`, `url`, `integrity`),
-which the build enforces. The matched text holds the `freelens:` range too, so
+`spec`. The version matches only right after `versions:`, and only when
+`sha256:` follows `freelens:`, so an item with `url:` between them is left
+alone. The pattern relies on the order of the keys of an item (`version`,
+`freelens`, `url`, `sha256`, `provenance`), which the build enforces. The bump
+keeps the `sha256` of the old version; `sha256-update.yaml` runs
+`pnpm verify --update-sha256` on the Renovate branch, which replaces the
+`sha256` of a changed item from npm by the digest of its tarball, checked
+against npm's `dist.integrity`, and commits it there like
+`biome-migrate.yaml`. It never updates an item with `url`, whose asset could
+be replaced. The matched text holds the `freelens:` range too, so
 the package rule sets `autoReplaceGlobalMatch: false`: with the default,
 Renovate replaces every occurrence of the old version in it, and a bump of
 `2.0.0` would rewrite a range `^2.0.0`. Older items and URL items are updated
@@ -159,19 +200,20 @@ take no delay.
 
 | Workflow                | Runs                                                                          |
 | ----------------------- | ----------------------------------------------------------------------------- |
-| `build-extensions.yaml` | `pnpm build` on PRs; on `v1` also commits the regenerated `extensions.json`   |
+| `build-extensions.yaml` | `pnpm build` on PRs; on `v1` also signs and commits `extensions.json`         |
 | `verify-packages.yaml`  | on a PR that changes `extensions/**`: `pnpm verify` of the changed items      |
 | `check.yaml`            | `pnpm lint:check`                                                             |
 | `trunk-check.yaml`      | `trunk check --all`                                                           |
 | `mise-lock-check.yaml`  | on a change to `mise.lock`: no checksum changed for an unchanged tool version |
 | `biome-migrate.yaml`    | on a Renovate PR that bumps Biome: migrates `biome.jsonc` and reformats       |
+| `sha256-update.yaml`    | on a Renovate PR that bumps an extension: updates its `sha256`                |
 | `trunk-upgrade.yaml`    | daily: `trunk upgrade`, as a PR from `automated/trunk-upgrade`                |
 | `npm-dedupe.yaml`       | daily: `pnpm dedupe`, as a PR from `automated/npm-dedupe`                     |
 | `cleanup-cache.yaml`    | on a closed PR: deletes the caches of its merge ref                           |
 | `claude.yaml`           | `@claude` in issues, PR comments and reviews (see the rules below)            |
 | `claude-task.yaml`      | a task for Claude started by hand (`workflow_dispatch`)                       |
 
-`trunk-upgrade.yaml`, `npm-dedupe.yaml`, `biome-migrate.yaml` and the
+`trunk-upgrade.yaml`, `npm-dedupe.yaml`, `biome-migrate.yaml`, `sha256-update.yaml` and the
 `commit` job of `build-extensions.yaml` run in the environment `automated` and
 push with its secret `GH_TOKEN`, so that their commits start the checks again,
 which a push with the workflow token does not. The environment admits `v1`,

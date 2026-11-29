@@ -29,6 +29,8 @@ spec:
   versions:
   - version: 2.1.0
     freelens: ^2.0.0
+    sha256: 3f9c2b8e7d4a1f6e5c0b9a8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f
+    provenance: true
   homepage: https://github.com/jane-doe/freelens-my-extension
   repository: https://github.com/jane-doe/freelens-my-extension
   license: MIT
@@ -83,13 +85,18 @@ install:
 - `url` is the URL of the tarball of the package, for a package that is not
   on npm, such as an asset of a GitHub release. Without `url`, the version is
   installed from npm as `<package>@<version>`.
-- `integrity` is the
-  [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity)
-  of the tarball at `url`, and is required with it: an asset of a release can
-  be replaced, while a version on npm cannot.
+- `sha256` is the SHA-256 of the tarball, in lowercase hex, whether it comes
+  from npm or from `url`. Freelens installs only a tarball with this digest.
+- `provenance: true` says that the build provenance of the tarball is
+  attested for the repository of `repository`: on npm for a version from npm
+  (`npm publish --provenance`), on GitHub for a `url` of a GitHub release
+  (`actions/attest-build-provenance`). Freelens marks such a version as built
+  from its repository. It needs `repository` of the form
+  `https://github.com/<owner>/<repo>`, and a `url`, if any, of a GitHub
+  release.
 
 The keys of an item are in this order: `version`, `freelens`, `url`,
-`integrity`. Renovate depends on the order (see
+`sha256`, `provenance`. Renovate depends on the order (see
 [Updating an extension](#updating-an-extension)), so the build refuses
 another.
 
@@ -106,8 +113,10 @@ so the build refuses an item whose range admits none of them:
 versions:
 - version: 7.0.0
   freelens: ^3.0.0
+  sha256: 9b2e…
 - version: 6.2.0
   freelens: ^2.0.0
+  sha256: 4c7a…
 ```
 
 Items from npm and from a URL can be mixed in one entry. An item from a URL:
@@ -119,18 +128,28 @@ versions:
 - version: 1.0.0
   freelens: ^2.0.0
   url: https://github.com/jane-doe/freelens-my-extension/releases/download/v1.0.0/jane-doe-my-extension-1.0.0.tgz
-  integrity: sha256-s6PpsK6kuWfyw0I43+NigYudCXL+jfsQjlgM5D5xVv4=
+  sha256: b3a3e9b0aea4b967f2c34238dfe362818b9d0972fe8dfb108e580ce43e7156fe
+  provenance: true
 ```
 
-`integrity` takes `sha256-`, `sha384-` or `sha512-` followed by the hash in
-base64. To compute it:
+To compute `sha256` of a version on npm or of a URL:
 
 ```sh
-curl -sSL "$URL" | openssl dgst -sha256 -binary | base64
+curl -sSL "$(npm view "$PACKAGE@$VERSION" dist.tarball)" | sha256sum
+curl -sSL "$URL" | sha256sum
 ```
 
-GitHub shows the SHA-256 of a release asset as `sha256:<hex>`; the same hash
-in base64 is `echo <hex> | xxd -r -p | base64`.
+GitHub shows the same digest of a release asset as `sha256:<hex>`, and the
+release workflow of freelensapp/freelens-example-extension publishes it as the
+`.tgz.sha256` file next to the tarball. A package published to npm from the
+same workflow is the same tarball, with the same digest.
+
+To check the provenance before you claim it:
+
+```sh
+npm view "$PACKAGE@$VERSION" dist.attestations   # from npm
+gh attestation verify package.tgz --repo "$OWNER/$REPO"   # from a GitHub release
+```
 
 A range that starts with `>` or `*` is quoted, as YAML reads these
 characters differently at the start of a value. Other ranges, such as `^2.0.0`
@@ -185,16 +204,19 @@ Two checks run on the pull request:
   of the directory, unique names and packages, the order and uniqueness of
   `versions`, the order of the keys of an item, and the icon. It must pass.
 - **Verify packages** downloads the tarball of every item the pull request
-  adds or changes, from npm or from its `url`, and checks its integrity, that
-  `name` and `version` of its `package.json` are `package` and `version`, and
-  that its `engines.freelens` admits every Freelens version of `freelens`.
+  adds or changes, from npm or from its `url`, and checks its `sha256`, the
+  provenance it claims, that `name` and `version` of its `package.json` are
+  `package` and `version`, and that its `engines.freelens` admits every
+  Freelens version of `freelens`.
 
 ## Updating an extension
 
 Renovate watches the first item of `versions`, when it comes from npm: after
 a new version of the package is published on npm, it opens a pull request
-that bumps that `version`. It does not touch the other items, nor an item
-from a URL, which are updated by hand.
+that bumps that `version`, and a workflow updates its `sha256` on the same
+branch. It does not touch the other items, nor an item from a URL, which are
+updated by hand. A version that no longer has provenance fails **Verify
+packages** until `provenance: true` is removed from it.
 
 When a new version needs another range of Freelens, such as a major version
 that moves to `^3.0.0`, the Renovate pull request fails **Verify packages**,
@@ -208,8 +230,10 @@ older Freelens 2.x:
 versions:
 - version: 7.0.0
   freelens: ^3.0.0
+  sha256: 9b2e…
 - version: 6.2.0
   freelens: ^2.0.0
+  sha256: 4c7a…
 ```
 
 An item is removed when its range of Freelens is no longer to be offered.
@@ -232,8 +256,29 @@ ones first, then by `metadata.name`:
       "metadata": { "name": "fluxcd" },
       "spec": { "displayName": "FluxCD", "...": "..." }
     }
-  ]
+  ],
+  "sigstoreBundle": { "...": "..." }
 }
+```
+
+The list is signed. Before the CI commits it, it verifies every item that the
+previous signed list does not have, as **Verify packages** does, and attests
+the build provenance of the list without `sigstoreBundle`, as
+`JSON.stringify(list, null, 2)` prints it, with a newline at the end. `sigstoreBundle` holds
+that attestation. Freelens refuses the list unless the bundle verifies for
+that text and was signed by `build-extensions.yaml` of this repository on
+`v1`, so the `sha256` and `provenance` of every item are those this
+workflow checked. A list from another URL, set in the preferences of
+Freelens, is not verified, and its `provenance` is not shown.
+
+To check the list by hand:
+
+```sh
+curl -sSL https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/extensions.json > extensions.json
+jq '{apiVersion, kind, items}' extensions.json > extensions.unsigned.json  # jq prints the same as JSON.stringify(…, null, 2)
+jq -c .sigstoreBundle extensions.json > bundle.jsonl
+gh attestation verify extensions.unsigned.json --bundle bundle.jsonl --repo freelensapp/freelens-marketplace \
+  --cert-identity https://github.com/freelensapp/freelens-marketplace/.github/workflows/build-extensions.yaml@refs/heads/v1
 ```
 
 ## Schemas

@@ -41,6 +41,8 @@ spec:
   versions:
   - version: 1.0.0
     freelens: ^2.0.0
+    sha256: 167dacb70c105d096e17e98f7812e1fddd9edfd39b0ea8df1024b4433dd86bd9
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-kubeswift-extension
   repository: https://github.com/freelensapp/freelens-kubeswift-extension
   license: MIT

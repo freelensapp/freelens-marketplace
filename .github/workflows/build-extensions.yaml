@@ -86,10 +86,14 @@ jobs:
 
     runs-on: ubuntu-26.04-arm
     environment: automated
-    timeout-minutes: 10
+    timeout-minutes: 20
 
+    # id-token and attestations: the signature of the list is an attestation
+    # of its build provenance, made with the OIDC token of this job.
     permissions:
+      attestations: write
       contents: read
+      id-token: write
 
     steps:
       # The push uses GH_TOKEN of the environment, whose account bypasses the
@@ -102,13 +106,65 @@ jobs:
           token: ${{ secrets.GH_TOKEN }}
           fetch-depth: 0
 
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      # pnpm comes from mise, as Node no longer bundles Corepack from version 26.
+      # mise verifies the download against mise.lock.
+      - name: Set up mise
+        uses: jdx/mise-action@v5
+        with:
+          version: 2026.11.14 # datasource=github-releases depName=jdx/mise
+          install_args: pnpm
+
+      - name: Install pnpm dependencies
+        run: timeout 300 pnpm install --color=always --frozen-lockfile
+
       - name: Download extensions.json artifact
         uses: actions/download-artifact@v8
         with:
           name: extensions-json
-          path: ${{ github.workspace }}
+          path: ${{ runner.temp }}/built
+
+      # A run by hand signs the list again even when it did not change, after
+      # verifying every item.
+      - name: Prepare the list to sign
+        id: prepare
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        run: >-
+          node scripts/sign-extensions.mjs prepare
+          "$RUNNER_TEMP/built/extensions.json" extensions.json "$RUNNER_TEMP/extensions.unsigned.json" $FORCE
+          | tee -a "$GITHUB_OUTPUT"
+
+      # The signature says that this job verified every item of the list: the
+      # items of the previous signed list were verified by an earlier run, the
+      # others now. If npm or GitHub fails, the previous list stays.
+      - name: Verify the new items
+        if: steps.prepare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_INDEX: ${{ github.event_name == 'workflow_dispatch' && '/dev/null' || 'extensions.json' }}
+        run: pnpm --color=always verify --base-index "$BASE_INDEX"
+
+      - name: Attest the list
+        id: attest
+        if: steps.prepare.outputs.changed == 'true'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ runner.temp }}/extensions.unsigned.json
+
+      - name: Embed the signature
+        if: steps.prepare.outputs.changed == 'true'
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: node scripts/sign-extensions.mjs embed "$RUNNER_TEMP/extensions.unsigned.json" "$BUNDLE" extensions.json
 
       - name: Commit extensions.json
+        if: steps.prepare.outputs.changed == 'true'
         run: |-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -32,6 +32,8 @@ spec:
   versions:
   - version: 1.0.0
     freelens: ^2.0.0
+    sha256: 1511f618eb4f315c6e735f0753ebac57de841c1b0ca43c4a0cc0091f58d8c533
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-for-claude-extension
   repository: https://github.com/freelensapp/freelens-for-claude-extension
   license: MIT

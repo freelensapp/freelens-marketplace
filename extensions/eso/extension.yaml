@@ -41,6 +41,8 @@ spec:
   versions:
   - version: 2.3.2
     freelens: ^2.0.0
+    sha256: 051ef26046c41914ab0e64a58e9777f90dd58e0c39c5e6dc11c1705f9dbaff22
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-eso-extension
   repository: https://github.com/freelensapp/freelens-eso-extension
   license: MIT

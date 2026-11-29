@@ -32,6 +32,8 @@ spec:
   versions:
   - version: 1.0.0
     freelens: ^2.0.0
+    sha256: 4e4f902b9de6c2b5e13c8c2d4df31ec5a9bce91ca9d9e95717834d200da67b03
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-ai-extension
   repository: https://github.com/freelensapp/freelens-ai-extension
   license: MIT

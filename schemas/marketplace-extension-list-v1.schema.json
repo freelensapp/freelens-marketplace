@@ -19,6 +19,10 @@
       "items": {
         "$ref": "marketplace-extension-v1.schema.json"
       }
+    },
+    "sigstoreBundle": {
+      "type": "object",
+      "description": "The Sigstore bundle of the build provenance of the list without this field, as JSON.stringify(list, null, 2) and a newline print it, made by the workflow build-extensions.yaml on the branch of the list"
     }
   },
   "required": ["apiVersion", "kind", "items"],
