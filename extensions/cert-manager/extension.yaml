@@ -41,9 +41,9 @@ spec:
   tier: official
   package: "@freelensapp/cert-manager-extension"
   versions:
-  - version: 0.8.0
+  - version: 0.8.1
     freelens: ^2.1.0
-    sha256: 5088ed977452304712368af830f73bc992b8baab868664863be30abf0be2a1bd
+    sha256: 246fb0288238ff76e341a7444c5134a00aacce7448e2e5b6077e6bfa0d0ce198
     provenance: true
   - version: 0.7.1
     freelens: ^2.1.0
