@@ -104,12 +104,11 @@
     },
     {
       "description": [
-        "Group the versions of the extensions in extension.yaml into one PR.",
+        "No groupName: each extension gets a PR of its own, so that it is reviewed on its own and a failing check of one does not hold back the others.",
         "autoReplaceGlobalMatch: the matched text of the version also holds the `freelens:` range of the item, so the version is replaced at its first occurrence only; with the default, a bump of 2.0.0 would also rewrite a range ^2.0.0."
       ],
       "matchManagers": ["custom.regex"],
       "matchFileNames": ["extensions/**/extension.yaml"],
-      "groupName": "Freelens extensions",
       "autoReplaceGlobalMatch": false
     },
     {

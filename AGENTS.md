@@ -147,7 +147,10 @@ be replaced. The matched text holds the `freelens:` range too, so
 the package rule sets `autoReplaceGlobalMatch: false`: with the default,
 Renovate replaces every occurrence of the old version in it, and a bump of
 `2.0.0` would rewrite a range `^2.0.0`. Older items and URL items are updated
-by hand. The updates of all extensions are grouped into one PR.
+by hand. Each extension gets a PR of its own, without a `groupName`, so
+that it is reviewed on its own, and a new version whose `engines.freelens`
+needs a narrower `freelens` range, which `sha256-update.yaml` rejects, holds
+back only its own PR.
 
 Test a change of the pattern against every manifest with Renovate itself
 (`renovate --platform=local --dry-run=lookup` on a copy of the repository,
