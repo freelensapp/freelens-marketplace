@@ -256,8 +256,8 @@ ones first, then by `metadata.name`:
     {
       "apiVersion": "freelens.app/v1",
       "kind": "MarketplaceExtension",
-      "metadata": { "name": "fluxcd" },
-      "spec": { "displayName": "FluxCD", "...": "..." }
+      "metadata": { "name": "example" },
+      "spec": { "displayName": "Example", "...": "..." }
     }
   ],
   "sigstoreBundle": { "...": "..." }
