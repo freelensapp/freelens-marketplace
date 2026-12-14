@@ -64,6 +64,9 @@ function loadSchema(name) {
 
 function checkVersions(spec, fail) {
   const seen = new Set();
+  // Freelens offers the newest item whose range matches it, so an item whose
+  // every Freelens with the marketplace matches a newer item is never offered.
+  const covered = [`<${semver.minVersion(MARKETPLACE_FREELENS)}`];
   let previous;
   spec.versions.forEach((item, index) => {
     const where = `spec.versions[${index}]`;
@@ -86,6 +89,13 @@ function checkVersions(spec, fail) {
       fail(`${where}.freelens: ${item.freelens} is not a valid semver range`);
     } else if (!semver.intersects(item.freelens, MARKETPLACE_FREELENS)) {
       fail(`${where}.freelens: ${item.freelens} admits no Freelens ${MARKETPLACE_FREELENS}, which has the marketplace`);
+    } else {
+      if (covered.length > 1 && semver.subset(item.freelens, covered.join(" || "))) {
+        fail(
+          `${where}.freelens: ${item.freelens} is never offered, as newer items cover every Freelens ${MARKETPLACE_FREELENS} it admits`,
+        );
+      }
+      covered.push(item.freelens);
     }
     if (seen.has(item.version)) {
       fail(`${where}.version: ${item.version} is listed more than once`);

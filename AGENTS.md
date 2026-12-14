@@ -20,7 +20,9 @@ the schemas and the checks of the build in step.
 The checks of `pnpm build` are offline, as it is the required check
 `Validate manifests`: the schema, `metadata.name` equal to the directory,
 unique names and packages, `versions` newest first and unique, a `freelens`
-range that admits Freelens 2.0.0 or newer (1.x has no marketplace), the order
+range that admits Freelens 2.0.0 or newer (1.x has no marketplace) and one
+that newer items do not cover entirely (`semver.subset`), as Freelens offers
+the newest item whose range matches and would never offer it, the order
 of the keys of an item, and the icon (an existing PNG, square, at least 128x128,
 at most 64 KiB), and that `provenance: true` comes with a `repository` on
 github.com. `scripts/verify-packages.mjs` (`pnpm verify`) needs npm and

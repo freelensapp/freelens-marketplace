@@ -105,7 +105,9 @@ newest item whose `freelens` range matches the running Freelens, and does not
 offer an entry with no such item. An entry therefore keeps one item for each
 range of Freelens it still supports, typically the newest version for each
 major version of Freelens. Only Freelens 2.0.0 and newer have the marketplace,
-so the build refuses an item whose range admits none of them:
+so the build refuses an item whose range admits none of them. It also refuses
+an item whose range admits no such Freelens beyond the ranges of the newer
+items, as that item would never be offered:
 
 <!-- biome-ignore format: indentless sequences, as in the manifests -->
 
