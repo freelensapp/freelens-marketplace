@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "description": "Generator for the Freelens marketplace extensions.json artifact.",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">= 26.0.0"
   },
   "scripts": {
     "build": "node scripts/build-extensions.mjs",
     "verify": "node scripts/verify-packages.mjs",
-    "biome": "pnpm dlx @biomejs/biome@2.6.8",
+    "biome": "pnpm dlx @biomejs/biome@2.6.11",
     "biome:check": "pnpm biome check",
     "biome:fix": "pnpm biome check --fix",
     "biome:migrate": "pnpm biome migrate --write",
