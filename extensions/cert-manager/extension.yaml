@@ -44,6 +44,7 @@ spec:
   - version: 0.8.1
     freelens: ^2.1.0
     sha256: 246fb0288238ff76e341a7444c5134a00aacce7448e2e5b6077e6bfa0d0ce198
+    provenance: true
   homepage: https://github.com/freelensapp/freelens-cert-manager-extension
   repository: https://github.com/freelensapp/freelens-cert-manager-extension
   license: MIT
