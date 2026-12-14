@@ -37,19 +37,19 @@ To add or update an extension, see [docs/extensions.md](docs/extensions.md).
 apiVersion: freelens.app/v1
 kind: MarketplaceExtension
 metadata:
-  name: fluxcd
+  name: example
 spec:
-  displayName: FluxCD
-  summary: Integrates FluxCD support.
+  displayName: Example
+  summary: Example of a Freelens extension.
   tier: official
-  package: "@freelensapp/fluxcd-extension"
+  package: "@freelensapp/example-extension"
   versions:
-  - version: 6.2.0
+  - version: 2.1.0
     freelens: ^2.0.0
-    sha256: a6031c00b344537f1c7a053750e0897a2ffee5a97de7b6e54a5067922b736494
+    sha256: 2e7513063a69636b762c0e4b9d0658e2182dc7afd8318b2ab951d97a2cc9f44f
     provenance: true
-  homepage: https://github.com/freelensapp/freelens-fluxcd-extension
-  repository: https://github.com/freelensapp/freelens-fluxcd-extension
+  homepage: https://github.com/freelensapp/freelens-example-extension
+  repository: https://github.com/freelensapp/freelens-example-extension
   license: MIT
 ```
 
