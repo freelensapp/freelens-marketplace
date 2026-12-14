@@ -71,7 +71,9 @@ for `repository`.
   changed item of `versions`, from npm or from its `url`, and checks its
   `sha256`, its provenance, its name and version, and its `engines.freelens`.
 - **Renovate** bumps the first item of `versions` of an entry when it comes
-  from npm, and `sha256-update.yaml` updates its `sha256` on the branch.
+  from npm, and `sha256-update.yaml` updates its `sha256` on the branch, and
+  its `freelens` range when the new version needs a newer Freelens, keeping
+  the item it replaced for the older one.
 
 Trunk and Biome check the formatting of every file, the manifests included.
 
