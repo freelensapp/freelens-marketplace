@@ -41,6 +41,10 @@ spec:
   tier: official
   package: "@freelensapp/cnpg-extension"
   versions:
+  - version: 2.1.0
+    freelens: ^2.1.0
+    sha256: 602d4ecf499f63dd22ffc8eb2e87897f19d647a1796c3577ac3c83cf501a2a9d
+    provenance: true
   - version: 2.0.0
     freelens: ^2.0.0
     sha256: d645611683c6c178f920027bbedb74ceafca58f767e89356a444bb5d4be6144c
