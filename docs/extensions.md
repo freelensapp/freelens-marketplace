@@ -221,10 +221,11 @@ updated by hand. A version that no longer has provenance fails **Verify
 packages** until `provenance: true` is removed from it.
 
 When a new version needs another range of Freelens, such as a major version
-that moves to `^3.0.0`, the Renovate pull request fails **Verify packages**,
-as it keeps the old range. Fix it by hand: add the new version as a new first
-item with its range, and restore the item it replaced, which still serves the
-older Freelens 2.x:
+that moves to `^3.0.0`, Renovate keeps the old range, and the same workflow
+fixes it: the new version takes `engines.freelens` of its package as its
+range, and the item it replaced comes back under it, as it still serves the
+older Freelens 2.x. A pull request of an author that does the same is fixed
+the same way by hand:
 
 <!-- biome-ignore format: indentless sequences, as in the manifests -->
 

@@ -21,7 +21,8 @@ The checks of `pnpm build` are offline, as it is the required check
 `Validate manifests`: the schema, `metadata.name` equal to the directory,
 unique names and packages, `versions` newest first and unique, a `freelens`
 range that admits Freelens 2.0.0 or newer (1.x has no marketplace) and one
-that newer items do not cover entirely (`semver.subset`), as Freelens offers
+that newer items do not cover entirely (`isOffered` of
+`scripts/freelens-range.mjs`, shared with `pnpm verify`), as Freelens offers
 the newest item whose range matches and would never offer it, the order
 of the keys of an item, and the icon (an existing PNG, square, at least 128x128,
 at most 64 KiB), and that `provenance: true` comes with a `repository` on
@@ -140,19 +141,27 @@ between the two. `package:` is anchored at two spaces of indentation, a key of
 `sha256:` follows `freelens:`, so an item with `url:` between them is left
 alone. The pattern relies on the order of the keys of an item (`version`,
 `freelens`, `url`, `sha256`, `provenance`), which the build enforces. The bump
-keeps the `sha256` of the old version; `sha256-update.yaml` runs
-`pnpm verify --update-sha256` on the Renovate branch, which replaces the
-`sha256` of a changed item from npm by the digest of its tarball, checked
-against npm's `dist.integrity`, and commits it there like
-`biome-migrate.yaml`. It never updates an item with `url`, whose asset could
-be replaced. The matched text holds the `freelens:` range too, so
+keeps the `sha256` of the old version and its `freelens` range;
+`sha256-update.yaml` runs `pnpm verify --update-sha256 --update-freelens` on
+the Renovate branch and commits the result there like `biome-migrate.yaml`.
+`--update-sha256` replaces the `sha256` of a changed item from npm by the
+digest of its tarball, checked against npm's `dist.integrity`.
+`--update-freelens` handles a first item whose range admits a Freelens that
+`engines.freelens` of the new version does not: the item takes
+`engines.freelens` verbatim, and the first item of the base, copied as text
+from `git show`, is restored under it when `isOffered` of
+`scripts/freelens-range.mjs` says it still serves some Freelens, the fix
+`docs/extensions.md` describes for authors. It acts only on a version newer
+than the base's first item of the same package, so a second run on its own
+commit finds nothing to do, and the workflow refuses to commit twice anyway.
+Neither flag updates an item with `url`, whose asset could be replaced. The
+matched text holds the `freelens:` range too, so
 the package rule sets `autoReplaceGlobalMatch: false`: with the default,
 Renovate replaces every occurrence of the old version in it, and a bump of
 `2.0.0` would rewrite a range `^2.0.0`. Older items and URL items are updated
 by hand. Each extension gets a PR of its own, without a `groupName`, so
-that it is reviewed on its own, and a new version whose `engines.freelens`
-needs a narrower `freelens` range, which `sha256-update.yaml` rejects, holds
-back only its own PR.
+that it is reviewed on its own, and a failing check of one holds back only
+its own PR.
 
 Test a change of the pattern against every manifest with Renovate itself
 (`renovate --platform=local --dry-run=lookup` on a copy of the repository,
@@ -211,7 +220,7 @@ take no delay.
 | `trunk-check.yaml`      | `trunk check --all`                                                           |
 | `mise-lock-check.yaml`  | on a change to `mise.lock`: no checksum changed for an unchanged tool version |
 | `biome-migrate.yaml`    | on a Renovate PR that bumps Biome: migrates `biome.jsonc` and reformats       |
-| `sha256-update.yaml`    | on a Renovate PR that bumps an extension: updates its `sha256`                |
+| `sha256-update.yaml`    | on a Renovate PR that bumps an extension: updates its `sha256` and `freelens` |
 | `trunk-upgrade.yaml`    | daily: `trunk upgrade`, as a PR from `automated/trunk-upgrade`                |
 | `npm-dedupe.yaml`       | daily: `pnpm dedupe`, as a PR from `automated/npm-dedupe`                     |
 | `cleanup-cache.yaml`    | on a closed PR: deletes the caches of its merge ref                           |

@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { load } from "js-yaml";
 import semver from "semver";
+import { isOffered, MARKETPLACE_FREELENS } from "./freelens-range.mjs";
 import { isSignedList } from "./index-signature.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -37,7 +38,7 @@ function itemKey(spec, item) {
 }
 
 function parseArgs(argv) {
-  const args = { base: undefined, baseIndex: undefined, updateSha256: false };
+  const args = { base: undefined, baseIndex: undefined, updateSha256: false, updateFreelens: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--base" && i + 1 < argv.length) {
       args.base = argv[++i];
@@ -45,11 +46,20 @@ function parseArgs(argv) {
       args.baseIndex = argv[++i];
     } else if (argv[i] === "--update-sha256") {
       args.updateSha256 = true;
+    } else if (argv[i] === "--update-freelens") {
+      args.updateFreelens = true;
     } else {
       throw new Error(`Unknown argument: ${argv[i]}`);
     }
   }
+  if (args.updateFreelens && args.base === undefined) {
+    throw new Error("--update-freelens needs --base, whose first item it restores");
+  }
   return args;
+}
+
+function git(...args) {
+  return execFileSync("git", args, { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 }
 
 function headManifests() {
@@ -70,7 +80,6 @@ function headManifests() {
 // The keys of the items in the manifests of the base revision. A manifest of
 // an older format has no spec.versions and contributes nothing.
 function baseKeys(base) {
-  const git = (...args) => execFileSync("git", args, { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   const keys = new Set();
   const paths = git("ls-tree", "-r", "--name-only", base, "--", "extensions/")
     .split("\n")
@@ -272,20 +281,87 @@ async function checkProvenance(spec, item, tgz) {
   }
 }
 
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// The text of the item of a version: its `- version:` line and the lines of
+// its other keys, as the manifests indent them.
+function itemPattern(version) {
+  return new RegExp(`\\n  - version: "?${escapeRegExp(version)}"?\\n(?:    [^\\n]*\\n)*`);
+}
+
 // Rewrites sha256 of the item of a version in the manifest as text, so that
 // the rest of the file keeps its formatting.
 function updateSha256(path, version, digest) {
   const file = join(REPO_ROOT, path);
   const text = readFileSync(file, "utf8");
-  const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`(\\n  - version: "?${escaped}"?\\n(?:    [^\\n]*\\n)*?    sha256: )[0-9a-f]{64}`);
+  const pattern = new RegExp(
+    `(\\n  - version: "?${escapeRegExp(version)}"?\\n(?:    [^\\n]*\\n)*?    sha256: )[0-9a-f]{64}`,
+  );
   if (!pattern.test(text)) {
     throw new Error(`no sha256 of version ${version} in ${path}`);
   }
   writeFileSync(file, text.replace(pattern, `$1${digest}`), "utf8");
 }
 
-async function verifyItem(path, spec, item, { updateSha256: update }) {
+// Quotes a range only where yamllint wants it: when it starts with a YAML
+// indicator such as `>` or `*`.
+function yamlRange(range) {
+  return /^[\^~0-9xX]/.test(range) && !/: | #/.test(range) ? range : JSON.stringify(range);
+}
+
+// Renovate bumps the version of the first item and keeps its range. When the
+// new version needs another range of Freelens, the first item takes
+// engines.freelens of the package, and the first item of the base is restored
+// under it for the Freelens that only it still serves, the fix that
+// docs/extensions.md describes. Returns what it changed, or undefined when it
+// is not that case.
+function updateFreelens(path, spec, item, engine, base) {
+  if (item.url !== undefined || !semver.intersects(engine, MARKETPLACE_FREELENS)) return undefined;
+  let baseSpec;
+  try {
+    baseSpec = load(git("show", `${base}:${path}`))?.spec;
+  } catch {
+    return undefined;
+  }
+  const baseItem = baseSpec?.versions?.[0];
+  if (
+    baseSpec.package !== spec.package ||
+    typeof baseItem?.version !== "string" ||
+    semver.valid(baseItem.version) === null ||
+    !semver.gt(item.version, baseItem.version)
+  ) {
+    return undefined;
+  }
+
+  const file = join(REPO_ROOT, path);
+  let text = readFileSync(file, "utf8");
+  const headBlock = itemPattern(item.version).exec(text)?.[0];
+  if (headBlock === undefined || !/\n    freelens: [^\n]*\n/.test(headBlock)) {
+    throw new Error(`no freelens of version ${item.version} in ${path}`);
+  }
+  let block = headBlock.replace(/(\n    freelens: )[^\n]*/, `$1${yamlRange(engine)}`);
+  const changes = [`freelens updated from ${item.freelens} to ${engine}`];
+
+  const restore =
+    !spec.versions.some((other) => other.version === baseItem.version) &&
+    semver.validRange(baseItem.freelens) !== null &&
+    isOffered(baseItem.freelens, [engine]);
+  if (restore) {
+    const baseBlock = itemPattern(baseItem.version).exec(git("show", `${base}:${path}`))?.[0];
+    if (baseBlock === undefined) {
+      throw new Error(`no item of version ${baseItem.version} in ${path} of ${base}`);
+    }
+    block += baseBlock.slice(1);
+    changes.push(`${baseItem.version} restored for Freelens ${baseItem.freelens}`);
+  }
+  text = text.replace(headBlock, block);
+  writeFileSync(file, text, "utf8");
+  return changes;
+}
+
+async function verifyItem(path, spec, item, index, { updateSha256: update, updateFreelens: updateRange, base }) {
   const errors = [];
   const tgz = await fetchTarball(spec, item);
 
@@ -318,9 +394,14 @@ async function verifyItem(path, spec, item, { updateSha256: update }) {
   } else if (semver.validRange(item.freelens) === null) {
     errors.push(`freelens ${item.freelens} is not a valid semver range`);
   } else if (!semver.subset(item.freelens, engine)) {
-    errors.push(
-      `freelens ${item.freelens} admits Freelens versions that engines.freelens ${engine} of the package does not`,
-    );
+    const changes = updateRange && index === 0 ? updateFreelens(path, spec, item, engine, base) : undefined;
+    if (changes) {
+      for (const change of changes) console.log(`         ${change}`);
+    } else {
+      errors.push(
+        `freelens ${item.freelens} admits Freelens versions that engines.freelens ${engine} of the package does not`,
+      );
+    }
   }
   return errors;
 }
@@ -348,7 +429,7 @@ async function main() {
       checked++;
       let errors;
       try {
-        errors = await verifyItem(path, spec, item, args);
+        errors = await verifyItem(path, spec, item, index, args);
       } catch (error) {
         errors = [error.message];
       }

@@ -8,6 +8,7 @@ import Ajv from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { load } from "js-yaml";
 import semver from "semver";
+import { isOffered, MARKETPLACE_FREELENS } from "./freelens-range.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, "..");
@@ -27,10 +28,6 @@ const VERSION_KEYS = ["version", "freelens", "url", "sha256", "provenance"];
 // The repository that an attestation of provenance names, which Verify
 // packages compares with spec.repository.
 const GITHUB_REPOSITORY = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-
-// Freelens 1.x has no marketplace, so an item only for it would never be
-// offered.
-const MARKETPLACE_FREELENS = ">=2.0.0";
 
 const ICON_MIN_SIZE = 128;
 const ICON_MAX_BYTES = 64 * 1024;
@@ -64,9 +61,7 @@ function loadSchema(name) {
 
 function checkVersions(spec, fail) {
   const seen = new Set();
-  // Freelens offers the newest item whose range matches it, so an item whose
-  // every Freelens with the marketplace matches a newer item is never offered.
-  const covered = [`<${semver.minVersion(MARKETPLACE_FREELENS)}`];
+  const newerRanges = [];
   let previous;
   spec.versions.forEach((item, index) => {
     const where = `spec.versions[${index}]`;
@@ -90,12 +85,12 @@ function checkVersions(spec, fail) {
     } else if (!semver.intersects(item.freelens, MARKETPLACE_FREELENS)) {
       fail(`${where}.freelens: ${item.freelens} admits no Freelens ${MARKETPLACE_FREELENS}, which has the marketplace`);
     } else {
-      if (covered.length > 1 && semver.subset(item.freelens, covered.join(" || "))) {
+      if (newerRanges.length > 0 && !isOffered(item.freelens, newerRanges)) {
         fail(
           `${where}.freelens: ${item.freelens} is never offered, as newer items cover every Freelens ${MARKETPLACE_FREELENS} it admits`,
         );
       }
-      covered.push(item.freelens);
+      newerRanges.push(item.freelens);
     }
     if (seen.has(item.version)) {
       fail(`${where}.version: ${item.version} is listed more than once`);

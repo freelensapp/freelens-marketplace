@@ -4,7 +4,10 @@ name: Automated sha256 update
 # the sha256 of its tarball, which keeps the digest of the old version. This
 # workflow replaces it on the Renovate branch, from the tarball on npm checked
 # against its dist.integrity, and verifies the provenance the item claims, so
-# that the bump and its digest land in one pull request.
+# that the bump and its digest land in one pull request. Renovate also keeps
+# the freelens range, which a version that needs a newer Freelens does not
+# fit; the workflow then sets it from engines.freelens and restores the
+# replaced item for the older Freelens.
 on:
   pull_request:
     branches:
@@ -29,7 +32,7 @@ jobs:
     timeout-minutes: 15
 
     env:
-      MESSAGE: Update sha256 of the bumped versions
+      MESSAGE: Update sha256 and freelens of the bumped versions
 
     steps:
       # The Renovate branch is checked out at its head rather than merged with
@@ -60,11 +63,11 @@ jobs:
         run: timeout 300 pnpm install --color=always --frozen-lockfile
 
       # Only an item from npm is updated, whose tarball cannot be replaced.
-      - name: Update sha256
+      - name: Update sha256 and freelens
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           GH_TOKEN: ${{ github.token }}
-        run: pnpm --color=always verify --base "$BASE_SHA" --update-sha256
+        run: pnpm --color=always verify --base "$BASE_SHA" --update-sha256 --update-freelens
 
       - name: Check for changes
         run: |-
@@ -74,13 +77,13 @@ jobs:
             echo "changes=true" | tee -a "$GITHUB_ENV"
           fi
 
-      # A run on a commit this job made must never find a digest to update
+      # A run on a commit this job made must never find anything to update
       # again; if it does, committing once more would only loop.
       - name: Refuse to update twice
         if: env.changes == 'true'
         run: |-
           if [ "$(git log -1 --format=%s)" = "$MESSAGE" ]; then
-            echo "::error::sha256 still changes after its update was committed." >&2
+            echo "::error::The manifests still change after their update was committed." >&2
             exit 1
           fi
 
