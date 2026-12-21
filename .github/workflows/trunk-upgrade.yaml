@@ -85,11 +85,12 @@ jobs:
             echo "changes=true" >> $GITHUB_ENV
           fi
 
+      # A new version of a linter or formatter may change what it wants, so its
+      # fixes go into the same pull request. What it cannot fix shows in the
+      # checks of the pull request. --ci would turn --fix off.
       - name: Trunk Check
         if: env.changes == 'true'
-        uses: trunk-io/trunk-action@v2.0.0
-        with:
-          check-mode: all
+        run: trunk check --all --fix --no-progress --print-failures --color
         continue-on-error: true
 
       - name: Commit and push to branch

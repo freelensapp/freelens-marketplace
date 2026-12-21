@@ -212,20 +212,20 @@ take no delay.
 
 ### Workflows
 
-| Workflow                | Runs                                                                          |
-| ----------------------- | ----------------------------------------------------------------------------- |
-| `build-extensions.yaml` | `pnpm build` on PRs; on `v1` also signs and commits `extensions.json`         |
-| `verify-packages.yaml`  | on a PR that changes `extensions/**`: `pnpm verify` of the changed items      |
-| `check.yaml`            | `pnpm lint:check`                                                             |
-| `trunk-check.yaml`      | `trunk check --all`                                                           |
-| `mise-lock-check.yaml`  | on a change to `mise.lock`: no checksum changed for an unchanged tool version |
-| `biome-migrate.yaml`    | on a Renovate PR that bumps Biome: migrates `biome.jsonc` and reformats       |
-| `sha256-update.yaml`    | on a Renovate PR that bumps an extension: updates its `sha256` and `freelens` |
-| `trunk-upgrade.yaml`    | daily: `trunk upgrade`, as a PR from `automated/trunk-upgrade`                |
-| `npm-dedupe.yaml`       | daily: `pnpm dedupe`, as a PR from `automated/npm-dedupe`                     |
-| `cleanup-cache.yaml`    | on a closed PR: deletes the caches of its merge ref                           |
-| `claude.yaml`           | `@claude` in issues, PR comments and reviews (see the rules below)            |
-| `claude-task.yaml`      | a task for Claude started by hand (`workflow_dispatch`)                       |
+| Workflow                | Runs                                                                                   |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `build-extensions.yaml` | `pnpm build` on PRs; on `v1` also signs and commits `extensions.json`                  |
+| `verify-packages.yaml`  | on a PR that changes `extensions/**`: `pnpm verify` of the changed items               |
+| `check.yaml`            | `pnpm lint:check`                                                                      |
+| `trunk-check.yaml`      | `trunk check --all`                                                                    |
+| `mise-lock-check.yaml`  | on a change to `mise.lock`: no checksum changed for an unchanged tool version          |
+| `biome-migrate.yaml`    | on a Renovate PR that bumps Biome: migrates `biome.jsonc` and reformats                |
+| `sha256-update.yaml`    | on a Renovate PR that bumps an extension: updates its `sha256` and `freelens`          |
+| `trunk-upgrade.yaml`    | daily: `trunk upgrade` and `trunk check --fix`, as a PR from `automated/trunk-upgrade` |
+| `npm-dedupe.yaml`       | daily: `pnpm dedupe`, as a PR from `automated/npm-dedupe`                              |
+| `cleanup-cache.yaml`    | on a closed PR: deletes the caches of its merge ref                                    |
+| `claude.yaml`           | `@claude` in issues, PR comments and reviews (see the rules below)                     |
+| `claude-task.yaml`      | a task for Claude started by hand (`workflow_dispatch`)                                |
 
 `trunk-upgrade.yaml`, `npm-dedupe.yaml`, `biome-migrate.yaml`, `sha256-update.yaml` and the
 `commit` job of `build-extensions.yaml` run in the environment `automated` and
