@@ -11,7 +11,7 @@ spec:
   tier: official
   package: "@freelensapp/example-extension"
   versions:
-  - version: 2.1.0
+  - version: 2.2.0
     freelens: ^2.0.0
     sha256: 2e7513063a69636b762c0e4b9d0658e2182dc7afd8318b2ab951d97a2cc9f44f
     provenance: true
