@@ -44,6 +44,10 @@ spec:
   tier: official
   package: "@freelensapp/example-extension"
   versions:
+  - version: 2.2.0
+    freelens: ^2.2.0
+    sha256: f74960b4248e531991b066e43ecd178f10dc68acbf0c4a42815a8f3f0ee244c2
+    provenance: true
   - version: 2.1.0
     freelens: ^2.0.0
     sha256: 2e7513063a69636b762c0e4b9d0658e2182dc7afd8318b2ab951d97a2cc9f44f
@@ -54,7 +58,8 @@ spec:
 ```
 
 Freelens offers the newest item of `versions` whose `freelens` range matches
-the running Freelens. An item without `url` is installed from npm; an item
+the running Freelens. Here 2.2.0 requires Freelens 2.2, so 2.1.0 stays for
+Freelens 2.0 and 2.1. An item without `url` is installed from npm; an item
 with `url` from that tarball. Either is installed only when its digest is
 `sha256`, and `provenance: true` marks one whose build provenance is attested
 for `repository`.
