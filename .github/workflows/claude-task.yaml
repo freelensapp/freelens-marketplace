@@ -107,20 +107,8 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
 
-      - name: Get pnpm cache directory
-        shell: bash
-        run: |
-          pnpm_cache_dir="$(pnpm store path)"
-          echo "pnpm_cache_dir=${pnpm_cache_dir}" | tee -a "${GITHUB_ENV}"
-
-      - name: Use pnpm cache
-        uses: actions/cache@v6
-        with:
-          path: ${{ env.pnpm_cache_dir }}
-          key: ${{ env.RUNS_ON }}-node-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ env.RUNS_ON }}-node-
-
+      # No cache: the install takes a fraction of a second, and an agent session
+      # must not save a cache, as it can change what other workflows restore.
       - name: Install pnpm dependencies
         id: install-pnpm
         run: pnpm install --color=always --prefer-offline --frozen-lockfile
