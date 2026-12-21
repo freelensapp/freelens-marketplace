@@ -436,6 +436,33 @@ When asked to implement a change on a PR:
    commit. This keeps the history bisectable and makes each change easy
    to revert individually.
 
+### Verifying the Packages of a Renovate PR
+
+On a pull request of Renovate, or of another bot other than `claude[bot]`,
+the action denies the commands that run code from the checkout (`pnpm`,
+`node`, `trunk`), and `npm` and `curl` are not among the allowed tools in any
+mode. So when you are asked to verify the `sha256`, the provenance or the
+`freelens` range of an item, do not try to download the package or run
+`pnpm verify`: take the result of the jobs that ran it on the head commit of
+the pull request.
+
+1. `gh pr view <N> --json headRefOid` for the head commit, then
+   `gh run list --commit <sha> --workflow verify-packages.yaml` and
+   `gh run view <id> --log` for **Verify packages** of that commit. It
+   downloads each changed item, checks it against npm's `dist.integrity`,
+   checks its `sha256`, provenance, `name`, `version` and `engines.freelens`,
+   and prints `ok` or `FAILED` with the reason for every item.
+2. A run on an older commit says nothing about the head. Verify packages of
+   the commit of Renovate alone fails with a `sha256` mismatch, as the bump
+   keeps the old digest; the commit of `sha256-update.yaml` that follows it
+   is the one to check, and its own log (`sha256-update.yaml`) says what it
+   changed.
+3. Check by reading what needs no download: the diff against the base, the
+   order of the keys, the restored older item, the ranges against
+   `isOffered` of `scripts/freelens-range.mjs`.
+4. Say in the reply which results come from the log of which run, and which
+   you checked yourself.
+
 ### Describing a Release on a Renovate PR
 
 Renovate bumps the version of an extension but leaves its `summary` and
