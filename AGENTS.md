@@ -14,6 +14,14 @@ validates all of them and writes `extensions.json`, a
 `MarketplaceExtensionList` validated against
 `schemas/marketplace-extension-list-v1.schema.json`, which the Freelens
 client reads, with the official entries first and then by `metadata.name`.
+An entry with the annotation `freelens.app/unlisted: "true"`
+(`scripts/unlisted.mjs`) is validated, verified and bumped by Renovate as any
+other, but left out of `extensions.json`. `extensions/example`, the entry of
+freelensapp/freelens-example-extension, has it: it exercises Renovate,
+`sha256-update.yaml` and **Verify packages** on a package whose releases are
+made for that, without offering the template to users. The commit job skips
+unlisted entries in `pnpm verify --base-index`, as the signature does not
+cover them.
 `docs/extensions.md` documents the format for authors of extensions; keep it,
 the schemas and the checks of the build in step.
 

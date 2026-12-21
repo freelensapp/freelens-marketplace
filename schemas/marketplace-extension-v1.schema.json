@@ -36,6 +36,13 @@
           "propertyNames": {
             "type": "string"
           },
+          "properties": {
+            "freelens.app/unlisted": {
+              "type": "string",
+              "enum": ["true", "false"],
+              "description": "\"true\" keeps the entry out of the list: it is validated, verified and updated as any other, but Freelens does not offer it"
+            }
+          },
           "additionalProperties": {
             "type": "string"
           }

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: example
+  annotations:
+    freelens.app/unlisted: "true"
+spec:
+  displayName: Example
+  summary: Example of a Freelens extension.
+  tier: official
+  package: "@freelensapp/example-extension"
+  versions:
+  - version: 2.1.0
+    freelens: ^2.0.0
+    sha256: 2e7513063a69636b762c0e4b9d0658e2182dc7afd8318b2ab951d97a2cc9f44f
+    provenance: true
+  homepage: https://github.com/freelensapp/freelens-example-extension
+  repository: https://github.com/freelensapp/freelens-example-extension
+  license: MIT

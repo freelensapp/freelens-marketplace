@@ -9,6 +9,7 @@ import addFormats from "ajv-formats";
 import { load } from "js-yaml";
 import semver from "semver";
 import { isOffered, MARKETPLACE_FREELENS } from "./freelens-range.mjs";
+import { isUnlisted } from "./unlisted.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, "..");
@@ -141,6 +142,7 @@ function main() {
   const items = [];
   const names = new Map();
   const packages = new Map();
+  let unlisted = 0;
 
   for (const { dirName, manifestPath } of findEntries(errors)) {
     const relPath = relative(REPO_ROOT, manifestPath);
@@ -179,7 +181,11 @@ function main() {
       checkIcon(dirName, spec.icon, fail);
     }
 
-    items.push(doc);
+    if (isUnlisted(doc)) {
+      unlisted++;
+    } else {
+      items.push(doc);
+    }
   }
 
   if (errors.length > 0) {
@@ -204,7 +210,9 @@ function main() {
   }
 
   writeFileSync(OUTPUT_PATH, JSON.stringify(list, null, 2) + "\n", "utf8");
-  console.log(`Wrote ${relative(REPO_ROOT, OUTPUT_PATH)} with ${items.length} extension(s).`);
+  console.log(
+    `Wrote ${relative(REPO_ROOT, OUTPUT_PATH)} with ${items.length} extension(s), leaving out ${unlisted} unlisted.`,
+  );
 }
 
 main();
