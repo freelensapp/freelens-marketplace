@@ -12,6 +12,7 @@ import { load } from "js-yaml";
 import semver from "semver";
 import { isOffered, MARKETPLACE_FREELENS } from "./freelens-range.mjs";
 import { isSignedList } from "./index-signature.mjs";
+import { isUnlisted } from "./unlisted.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, "..");
@@ -421,6 +422,13 @@ async function main() {
     const spec = doc?.spec;
     if (typeof spec?.package !== "string" || !Array.isArray(spec.versions)) {
       console.log(`${path}: skipped, not a valid manifest`);
+      continue;
+    }
+    // The commit job verifies what the signature of the list vouches for, and
+    // an unlisted entry is not in the list; a failure of it must not hold
+    // back the signature of the others.
+    if (args.baseIndex !== undefined && isUnlisted(doc)) {
+      console.log(`${path}: skipped, unlisted`);
       continue;
     }
     for (const [index, item] of spec.versions.entries()) {

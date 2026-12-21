@@ -49,7 +49,11 @@ do:
   and `-`, starts and ends with a letter or a digit, is at most 63 characters
   long, and is the name of the directory of the file. It is free: it need not
   match the name of the npm package. `metadata` may also have `labels` and
-  `annotations`, which the marketplace does not interpret.
+  `annotations`, which the marketplace does not interpret, except the
+  annotation `freelens.app/unlisted: "true"`, which keeps the entry out of the
+  list: it is checked and updated as any other, but Freelens does not offer
+  it. The entry `example` has it, to test the checks and the updates on the
+  example extension.
 - `spec` describes the extension.
 
 The comment on the first line lets an editor with the YAML language server
