@@ -14,15 +14,17 @@ spec:
 
     The extension adds a "Gateway API" entry to the cluster menu, for the
     standard and experimental resources of the `gateway.networking.k8s.io` and
-    `gateway.networking.x-k8s.io` API groups:
+    `gateway.networking.x-k8s.io` API groups, with the kinds and fields of
+    Gateway API v1.7:
 
-    - **Overview**: one pie chart per installed kind with the number of objects
-      that are Ready, Not Ready, In Progress or Unknown, filtered by namespace,
-      and the events of the Gateway API objects.
+    - **Overview**: a chart or a card per installed kind, by the overview style
+      of the Freelens preferences, with the number of objects that are Ready,
+      Not Ready, In Progress or Unknown, filtered by namespace, a warning for a
+      kind that failed to load, and the events of the Gateway API objects.
     - **One list per kind**, with sort and search, in the newest API version
       the cluster serves.
     - **Details** of every kind and version: the status conditions, the spec
-      fields and links to the referenced objects.
+      fields, the filters of the routes and links to the referenced objects.
     - **One sidebar entry per kind**: the Gateway API kinds are listed once,
       under "Gateway API", and left out of the Custom Resources tree.
 
