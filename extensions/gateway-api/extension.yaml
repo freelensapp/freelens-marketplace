@@ -34,6 +34,10 @@ spec:
   package: "@freelensapp/gateway-api-extension"
   versions:
   - version: 1.1.0
+    freelens: ^2.2.0
+    sha256: 6caee6cf5ba3f31fa4a62d12954ae95a5352a0573e3c5e1773a87b927fa1a544
+    provenance: true
+  - version: 1.0.0
     freelens: ^2.0.0
     sha256: 94d60a8c379964c71d9fb8c60315374f2b7c2201cd90db814e3228307f8235e5
     provenance: true
