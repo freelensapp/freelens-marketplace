@@ -12,6 +12,14 @@ spec:
     cluster and can act on it, but only through a set of typed,
     permission-gated Kubernetes tools, never through an unrestricted shell.
 
+    - **Ask Claude** in the menu of an object, such as a Pod, a Deployment or a
+      custom resource of a known project: choose the question and what Claude
+      should read.
+    - **Permission modes**, from asking before every change to asking only
+      before destructive ones.
+    - **Remote Control**: follow a chat and answer its approvals from the
+      Claude app or claude.ai. It is off by default.
+
     The extension is a frontend to your own Claude Code installation. There is
     no provider selection and no API key to store: it spawns the Claude Code
     binary already installed on your machine and inherits whatever
@@ -25,11 +33,15 @@ spec:
 
     ## Requirements
 
-    - Claude Code installed and logged in: run `claude` once in a terminal to
-      authenticate.
+    - Claude Code 2.1.327 or newer, installed and logged in: run `claude` once
+      in a terminal to authenticate.
   tier: official
   package: "@freelensapp/for-claude-extension"
   versions:
+  - version: 1.1.0
+    freelens: ^2.2.0
+    sha256: d22f2c32dfd280fb15f89219a213709deeddeb62f15ceb098cab3417c3b84c20
+    provenance: true
   - version: 1.0.0
     freelens: ^2.0.0
     sha256: 1511f618eb4f315c6e735f0753ebac57de841c1b0ca43c4a0cc0091f58d8c533
