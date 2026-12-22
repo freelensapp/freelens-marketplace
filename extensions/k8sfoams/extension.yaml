@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: k8sfoams
+spec:
+  displayName: k8sfoams
+  summary: See the CPU and memory that pods request on each node, and find the nodes that you could remove.
+  description: |
+    k8sfoams draws each node of a cluster as a box, with its pods sized by the
+    CPU or memory that they request. The empty part of a box is the room that
+    the node has left. The extension only reads from the cluster.
+
+    It adds **k8sfoams** to the cluster sidebar:
+
+    - A 2D map and a 3D view of the nodes and pods, with live updates. You can
+      group the nodes by zone, region, node pool, instance type or capacity
+      type.
+    - Simulators that show if a pod fits, where the pods of a drained node go,
+      and which nodes you could remove.
+    - Warnings for unhealthy nodes, and for pods without requests or a memory
+      limit.
+    - Estimates of the monthly cost of nodes on AWS, Azure and GCP, from
+      on-demand list prices.
+    - **Delta** and **Scatter**, which compare the requests with the live usage.
+    - Export to PNG, SVG, JSON and CSV.
+    - An optional AI advisor. It is off until you set an API key or the URL of
+      a local model in _Preferences_.
+
+    To try it without a cluster, choose **Open the k8sfoams demo** on the
+    welcome page, or open the
+    [demo in a browser](https://adrianhaj.github.io/freelens-k8sfoams-extension/).
+
+    It needs permission to list and watch nodes and pods. **Delta** and
+    **Scatter** also need metrics-server.
+
+    The extension is a TypeScript port of
+    [k8sfoams](https://github.com/mmpyro/k8s-pod-foamtree).
+  tier: community
+  package: freelens-k8sfoams-extension
+  versions:
+  - version: 0.1.1
+    freelens: ^2.1.0
+    url: https://github.com/adrianhaj/freelens-k8sfoams-extension/releases/download/v0.1.1/freelens-k8sfoams-extension-0.1.1.tgz
+    sha256: 926516ced1096b0bc6d5277b4c99e00e9c1989392c0d71afb969f80fe565f2a3
+  homepage: https://github.com/adrianhaj/freelens-k8sfoams-extension
+  repository: https://github.com/adrianhaj/freelens-k8sfoams-extension
+  license: Apache-2.0
+  icon: icon.png
+  authors:
+  - name: adrianhaj
+    url: https://github.com/adrianhaj
