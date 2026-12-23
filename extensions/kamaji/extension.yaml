@@ -16,3 +16,4 @@ spec:
   homepage: https://github.com/freelensapp/freelens-kamaji-extension
   repository: https://github.com/freelensapp/freelens-kamaji-extension
   license: MIT
+  icon: icon.png
