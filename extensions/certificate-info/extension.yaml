@@ -17,3 +17,6 @@ spec:
   repository: https://github.com/jkroepke/lens-extension-certificate-info
   license: Apache-2.0
   icon: icon.png
+  authors:
+  - name: Jan-Otto Kröpke
+    url: https://github.com/jkroepke
