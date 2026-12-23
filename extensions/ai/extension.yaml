@@ -3,6 +3,9 @@ apiVersion: freelens.app/v1
 kind: MarketplaceExtension
 metadata:
   name: ai
+  annotations:
+    # Until https://github.com/freelensapp/freelens-ai-extension/issues/347 is fixed.
+    freelens.app/unlisted: "true"
 spec:
   displayName: AI
   summary: Talk to your cluster in natural language with an AI agent that reads, explains and, with your approval, changes resources.
