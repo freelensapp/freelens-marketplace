@@ -38,7 +38,7 @@ spec:
   tier: community
   package: "@mubarak-j/freelens-kyverno-extension"
   versions:
-  - version: 0.1.1
+  - version: 0.1.2
     freelens: ^2.2.0
     sha256: 0e39020290ded8cd0df2b1cd0a9215b06e50f905757825c64b8700b12726412f
     provenance: true
