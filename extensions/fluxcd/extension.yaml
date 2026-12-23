@@ -25,7 +25,9 @@ spec:
 
     - Kubernetes >= 1.24
     - Flux >= 2.0.0
-    - flux-operator >= 0.6.0
+    - Optional: flux-operator >= 0.6.0, for `FluxInstance` and `FluxReport`;
+      `ResourceSet` and `ResourceSetInputProvider` need 0.14.0
+    - Optional: source-watcher >= 2.0.0, for `ArtifactGenerator`
   tier: official
   package: "@freelensapp/fluxcd-extension"
   versions:
