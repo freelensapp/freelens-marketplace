@@ -1,5 +1,14 @@
 # Freelens Marketplace
 
+[![Home](https://img.shields.io/badge/%F0%9F%8F%A0-freelens.app-02a7a0)](https://freelens.app)
+[![GitHub](https://img.shields.io/github/stars/freelensapp/freelens?style=flat&label=GitHub%20%E2%AD%90)](https://github.com/freelensapp/freelens)
+[![Build extensions.json](https://github.com/freelensapp/freelens-marketplace/actions/workflows/build-extensions.yaml/badge.svg?branch=v1)](https://github.com/freelensapp/freelens-marketplace/actions/workflows/build-extensions.yaml)
+[![Trunk Check](https://github.com/freelensapp/freelens-marketplace/actions/workflows/trunk-check.yaml/badge.svg?branch=v1)](https://github.com/freelensapp/freelens-marketplace/actions/workflows/trunk-check.yaml)
+
+<picture>
+  <img alt="Freelens logo" src="docs/images/logo.svg" width="110" align="left">
+</picture>
+
 The list of extensions that the marketplace of Freelens offers.
 
 Each extension has an entry, a Kubernetes-style manifest of
@@ -13,6 +22,8 @@ of `freelens.app/v1`, and Freelens reads the list of that version from
 <https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/extensions.json>.
 
 To add or update an extension, see [docs/extensions.md](docs/extensions.md).
+
+<br clear="left">
 
 ## Layout
 
