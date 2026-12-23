@@ -75,6 +75,20 @@ signature vouches for every `sha256` and `provenance` in the list, even when
 text is unchanged, as a new signature would make a commit on every run. A
 run by hand (`workflow_dispatch`) verifies every item and signs again.
 
+The `commit` jobs run one at a time (`concurrency`), and each checks out and
+builds the current `v1`, not the commit that started it: a push on top of an
+older commit is rejected, and after a commit outside the paths of the workflow
+no other run would publish the list. GitHub keeps only the newest waiting job of
+the group and cancels the older one, which loses nothing, except that a waiting
+run by hand has to be started again to verify and sign everything. When `v1`
+moves during the job, it commits the signed list again on top, as the signature
+is about the text and not about a commit, but only if the manifests there still
+give the same list. If they do not, the job ends with a warning and leaves the
+list to the run of that commit, so the paths of the workflow have to cover
+everything the list is built from. The commit that the attestation names is the
+one that started the run, which may be older than the list; neither Freelens nor
+`isSignedList` checks it.
+
 `extensions.json` is generated: a PR changes only the manifests, and the
 `commit` job of `build-extensions.yaml` regenerates the file on `v1` and
 commits it as `github-actions[bot]` ((see "Ruleset of the Default Branch"). The
