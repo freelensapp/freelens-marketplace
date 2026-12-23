@@ -4,7 +4,7 @@ kind: MarketplaceExtension
 metadata:
   name: vals
 spec:
-  displayName: Vals
+  displayName: Vals-Operator
   summary: Lists and details of the ValsSecret and DbSecret resources of vals-operator, which syncs secrets from vals backends.
   description: |
     Support for [vals-operator](https://github.com/digitalis-io/vals-operator),

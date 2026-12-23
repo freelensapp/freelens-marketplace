@@ -63,7 +63,7 @@ validate the file and complete its fields.
 
 | Field         | Required | Shown in Freelens                 | Rules                                                                                            |
 | ------------- | -------- | --------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `displayName` | yes      | the card, the details             | one line                                                                                         |
+| `displayName` | yes      | the card, the details             | the short name, one line; see [Name](#name)                                                      |
 | `summary`     | yes      | the card                          | plain text, one line, at most 160 characters                                                     |
 | `description` | no       | the details, rendered as Markdown | without it, the details show `summary`                                                           |
 | `tier`        | yes      | the card                          | `official` for the extensions of the Freelens organization, `community` for every other one      |
@@ -76,6 +76,17 @@ validate the file and complete its fields.
 | `authors`     | no       | the details                       | each with `name`, the full name, and optionally `email` and `url`, as a person in `package.json` |
 
 Two entries cannot have the same `package`.
+
+## Name
+
+`displayName` is the name of the entry in the marketplace, not the full name of
+the extension. Keep it short: the name of the project the extension supports,
+as that project writes it, such as `KEDA` or `cert-manager`, or what the
+extension does, such as `Resource Map`. Leave out "Freelens" and "extension",
+as every entry is one.
+
+When the name is a trademark of a company or a project that does not make the
+extension, say so in `description`, such as "Not an official Example product."
 
 ## Versions
 

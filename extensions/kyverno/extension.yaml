@@ -4,7 +4,7 @@ kind: MarketplaceExtension
 metadata:
   name: kyverno
 spec:
-  displayName: Freelens extension for Kyverno
+  displayName: Kyverno
   summary: Lists and details of the classic policies of Kyverno, ClusterPolicy and Policy, with the state of each policy.
   description: |
     Shows the policies of [Kyverno](https://kyverno.io/) in Freelens. The
