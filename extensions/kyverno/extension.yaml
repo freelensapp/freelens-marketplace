@@ -40,7 +40,7 @@ spec:
   versions:
   - version: 0.1.2
     freelens: ^2.2.0
-    sha256: 0e39020290ded8cd0df2b1cd0a9215b06e50f905757825c64b8700b12726412f
+    sha256: 01d8b552b50b2cf5c53fe99b19576c7f2464d94d744c8cd7045118e2be691be6
     provenance: true
   homepage: https://github.com/mubarak-j/freelens-kyverno-extension
   repository: https://github.com/mubarak-j/freelens-kyverno-extension
