@@ -16,3 +16,4 @@ spec:
   homepage: https://github.com/jkroepke/lens-extension-certificate-info
   repository: https://github.com/jkroepke/lens-extension-certificate-info
   license: Apache-2.0
+  icon: icon.png
