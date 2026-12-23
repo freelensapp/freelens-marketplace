@@ -35,7 +35,7 @@ spec:
   tier: official
   package: "@freelensapp/gateway-api-extension"
   versions:
-  - version: 1.1.0
+  - version: 1.1.1
     freelens: ^2.2.0
     sha256: 6caee6cf5ba3f31fa4a62d12954ae95a5352a0573e3c5e1773a87b927fa1a544
     provenance: true
