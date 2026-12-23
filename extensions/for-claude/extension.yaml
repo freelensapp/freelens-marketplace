@@ -4,9 +4,11 @@ kind: MarketplaceExtension
 metadata:
   name: for-claude
 spec:
-  displayName: Freelens for Claude
+  displayName: Claude
   summary: A Claude-powered chat per cluster that drives your own Claude Code installation with permission-gated Kubernetes tools.
   description: |
+    Not an official Anthropic product.
+
     Freelens for Claude embeds a Claude-powered chat in Freelens, with one
     conversation per cluster. Claude answers questions about the selected
     cluster and can act on it, but only through a set of typed,
@@ -26,10 +28,9 @@ spec:
     authentication it uses, so billing is whatever your Claude Code uses. The
     extension never sees your credentials.
 
-    This is a community project, not an official Anthropic product. The name
-    uses the "Claude" trademark nominatively to describe what the extension
-    works with; it does not imply endorsement by or affiliation with
-    Anthropic.
+    The name uses the "Claude" trademark nominatively to describe what the
+    extension works with; it does not imply endorsement by or affiliation
+    with Anthropic.
 
     ## Requirements
 
