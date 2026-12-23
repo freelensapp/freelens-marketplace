@@ -30,6 +30,10 @@ spec:
   package: "@freelensapp/karpenter-extension"
   versions:
   - version: 2.5.0
+    freelens: ^2.2.0
+    sha256: 7101f72b8fe50dfaa9ad8dc6fda3810723394fc7c42d6b6c0897dbb0381279f7
+    provenance: true
+  - version: 2.4.0
     freelens: ^2.0.0
     sha256: 94177f1e3d285405bc2b65fe2d70fde93dd5962c3aeea8180761b58b827868a4
     provenance: true
