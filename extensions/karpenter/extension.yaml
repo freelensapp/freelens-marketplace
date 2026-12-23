@@ -5,7 +5,7 @@ metadata:
   name: karpenter
 spec:
   displayName: Karpenter
-  summary: A visual interface to watch what Karpenter does to the nodes of a cluster, on AWS, Azure and GCP.
+  summary: A visual interface to watch what Karpenter does to the nodes of a cluster, on AWS, EKS Auto Mode included, Azure and GCP.
   description: |
     Support for [Karpenter](https://karpenter.sh/), the open source node
     autoscaler that launches and removes the nodes of a Kubernetes cluster to
@@ -19,9 +19,10 @@ spec:
       memory, its nodes and its recent events, and a filter by name, node
       status, instance type and NodePool status.
     - **Node Claims**, **Node Pools** and **Node Overlays**, and the node
-      classes of the cloud: **EC2 Node Classes** on AWS, **AKS Node Classes**
-      on Azure, and **GCE Node Classes** and **GCE Custom Machine Types** on
-      GCP, as lists with their details.
+      classes of the cloud: **EC2 Node Classes** on AWS, **EKS Node Classes**
+      with EKS Auto Mode (from version 2.5.0), **AKS Node Classes** on Azure,
+      and **GCE Node Classes** and **GCE Custom Machine Types** on GCP, as lists
+      with their details.
     - A Karpenter section in the details of a node.
 
     It follows the Freelens theme, light or dark, and updates while it is open,
