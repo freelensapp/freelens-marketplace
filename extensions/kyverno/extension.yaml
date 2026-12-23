@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: kyverno
+spec:
+  displayName: Freelens extension for Kyverno
+  summary: Lists and details of the classic policies of Kyverno, ClusterPolicy and Policy, with the state of each policy.
+  description: |
+    Shows the policies of [Kyverno](https://kyverno.io/) in Freelens. The
+    extension only reads from the cluster.
+
+    It adds **Kyverno** to the cluster sidebar, with **Cluster Policies** and
+    **Policies**:
+
+    - **Lists** of the classic policies, `ClusterPolicy` and `Policy` of
+      `kyverno.io/v1`, with the action, the background and admission flags,
+      the rule count, the state and the message of each policy.
+    - **States**: Ready, Not ready, Not enforced and Unknown. Kyverno 1.20 and
+      later do not enforce classic policies, so on such a cluster every one of
+      them shows Not enforced.
+    - **Details** of a policy: its settings, its rules with the type, the
+      action and the kinds of each, and its generated rules.
+    - If a permission is missing, the page names it, and the Policies page
+      names the namespaces it cannot read.
+
+    While the extension is enabled, the two kinds are listed under Kyverno and
+    left out of the Custom Resources tree of the sidebar.
+
+    ## Requirements
+
+    - Kyverno 1.19 or 1.20, tested with 1.19.2 and 1.20.0
+    - `get`, `list` and `watch` on `clusterpolicies.kyverno.io` and
+      `policies.kyverno.io`
+
+    Kyverno is a trademark of The Linux Foundation. This extension is not
+    affiliated with or endorsed by the Kyverno project or The Linux Foundation.
+  tier: community
+  package: "@mubarak-j/freelens-kyverno-extension"
+  versions:
+  - version: 0.1.1
+    freelens: ^2.2.0
+    sha256: 0e39020290ded8cd0df2b1cd0a9215b06e50f905757825c64b8700b12726412f
+    provenance: true
+  homepage: https://github.com/mubarak-j/freelens-kyverno-extension
+  repository: https://github.com/mubarak-j/freelens-kyverno-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Mubarak Jama
+    url: https://github.com/mubarak-j
