@@ -5,42 +5,50 @@ metadata:
   name: kyverno
 spec:
   displayName: Kyverno
-  summary: Lists and details of the classic policies of Kyverno, ClusterPolicy and Policy, with the state of each policy.
+  summary: Kyverno policies, policy exceptions, policy reports and blocked requests, with an overview of the compliance of the cluster.
   description: |
-    Shows the policies of [Kyverno](https://kyverno.io/) in Freelens. The
-    extension only reads from the cluster.
+    Shows the policies of [Kyverno](https://kyverno.io/) and the compliance
+    of the cluster in Freelens. The extension only reads from the cluster.
 
-    It adds **Kyverno** to the cluster sidebar, with **Cluster Policies** and
-    **Policies**:
+    It adds **Kyverno** to the cluster sidebar, with these pages:
 
-    - **Lists** of the classic policies, `ClusterPolicy` and `Policy` of
-      `kyverno.io/v1`, with the action, the background and admission flags,
-      the rule count, the state and the message of each policy.
-    - **States**: Ready, Not ready, Not enforced and Unknown. Kyverno 1.20 and
-      later do not enforce classic policies, so on such a cluster every one of
-      them shows Not enforced.
-    - **Details** of a policy: its settings, its rules with the type, the
-      action and the kinds of each, and its generated rules.
-    - If a permission is missing, the page names it, and the Policies page
-      names the namespaces it cannot read.
+    - **Overview**: the compliance rate, the count of each result, the
+      policies and namespaces with the most failures, and the recent blocked
+      requests.
+    - **Cluster Policies** and **Policies**: the classic policies of
+      `kyverno.io/v1`, with the action, the flags, the rule count, the state
+      and the message of each policy. Kyverno 1.20 and later do not enforce
+      classic policies, so on such a cluster each one shows Not enforced.
+    - **Policy Exceptions**: the exceptions of `kyverno.io/v2`, with the
+      policies and rules that each one covers.
+    - **Image Validating Policies**: `ImageValidatingPolicy` and
+      `NamespacedImageValidatingPolicy` of `policies.kyverno.io/v1`.
+    - **Policy Reports**: `ClusterPolicyReport` and `PolicyReport` of
+      `wgpolicyk8s.io/v1alpha2`, with each result of a report.
+    - **Blocked Requests**: the recent requests that Kyverno denied.
 
-    While the extension is enabled, the two kinds are listed under Kyverno and
-    left out of the Custom Resources tree of the sidebar.
+    The details of a Pod, Deployment, StatefulSet, DaemonSet, ReplicaSet, Job
+    or CronJob also show a **Policy** section with the policy results of that
+    resource.
+
+    If a permission is missing, the page names it. While the extension is
+    enabled, its kinds are listed under Kyverno and left out of the Custom
+    Resources tree of the sidebar.
 
     ## Requirements
 
     - Kyverno 1.19 or 1.20, tested with 1.19.2 and 1.20.0
-    - `get`, `list` and `watch` on `clusterpolicies.kyverno.io` and
-      `policies.kyverno.io`
+    - Read access to the kinds of each page, as the README of the repository
+      lists them
 
     Kyverno is a trademark of The Linux Foundation. This extension is not
     affiliated with or endorsed by the Kyverno project or The Linux Foundation.
   tier: community
   package: "@mubarak-j/freelens-kyverno-extension"
   versions:
-  - version: 0.1.1
+  - version: 0.2.0
     freelens: ^2.2.0
-    sha256: 0e39020290ded8cd0df2b1cd0a9215b06e50f905757825c64b8700b12726412f
+    sha256: 9457b602773fec2a9f516c7bd0b841d8c56e46c29091fa98642d0e405f6f9791
     provenance: true
   homepage: https://github.com/mubarak-j/freelens-kyverno-extension
   repository: https://github.com/mubarak-j/freelens-kyverno-extension
