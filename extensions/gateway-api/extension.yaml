@@ -15,7 +15,7 @@ spec:
     The extension adds a "Gateway API" entry to the cluster menu, for the
     standard and experimental resources of the `gateway.networking.k8s.io` and
     `gateway.networking.x-k8s.io` API groups, with the kinds and fields of
-    Gateway API v1.7:
+    Gateway API v1.1 to v1.7:
 
     - **Overview**: a chart or a card per installed kind, by the overview style
       of the Freelens preferences, with the number of objects that are Ready,
@@ -24,14 +24,15 @@ spec:
     - **One list per kind**, with sort and search, in the newest API version
       the cluster serves.
     - **Details** of every kind and version: the status conditions, the spec
-      fields, the filters of the routes and links to the referenced objects.
+      fields, the filters of the routes, links to the referenced objects and,
+      on request, the TLS certificates in the referenced Secrets and ConfigMaps.
     - **One sidebar entry per kind**: the Gateway API kinds are listed once,
       under "Gateway API", and left out of the Custom Resources tree.
 
     ## Requirements
 
     - Kubernetes >= 1.26
-    - The Gateway API CRDs installed in the cluster
+    - The Gateway API CRDs, v1.1 or newer, installed in the cluster
   tier: official
   package: "@freelensapp/gateway-api-extension"
   versions:
