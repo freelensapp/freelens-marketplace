@@ -16,3 +16,9 @@ spec:
   homepage: https://github.com/freelensapp/freelens-resource-map-extension
   repository: https://github.com/freelensapp/freelens-resource-map-extension
   license: MIT
+  icon: icon.png
+  authors:
+  - name: Omar Alani
+    url: https://github.com/omarluq
+  - name: Yasmine Gharbi
+    url: https://github.com/GHARBIyasmine

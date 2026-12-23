@@ -16,3 +16,9 @@ spec:
   homepage: https://github.com/freelensapp/freelens-kamaji-extension
   repository: https://github.com/freelensapp/freelens-kamaji-extension
   license: MIT
+  icon: icon.png
+  authors:
+  - name: Mario Offertucci
+    url: https://github.com/mariomamo
+  - name: Roberto Bandini
+    url: https://github.com/robertobandini

@@ -15,6 +15,7 @@ spec:
   homepage: https://github.com/mojish/freelens-resource-filter-extension
   repository: https://github.com/mojish/freelens-resource-filter-extension
   license: MIT
+  icon: icon.png
   authors:
   - name: Mojtaba Shahbazi
     url: https://github.com/mojish

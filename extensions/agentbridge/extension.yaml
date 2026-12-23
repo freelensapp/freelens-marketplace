@@ -16,6 +16,7 @@ spec:
   homepage: https://github.com/freelensapp/freelens-agentbridge-extension
   repository: https://github.com/freelensapp/freelens-agentbridge-extension
   license: MIT
+  icon: icon.png
   authors:
   - name: Leopoldo Capuano
     url: https://github.com/leo-capvano
