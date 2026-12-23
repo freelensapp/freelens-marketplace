@@ -72,13 +72,6 @@ jobs:
       - name: Build (validate + regenerate)
         run: pnpm --color=always build
 
-      - name: Upload extensions.json artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: extensions-json
-          path: extensions.json
-          retention-days: 1
-
   commit:
     name: Commit extensions.json
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/v1'
@@ -87,6 +80,12 @@ jobs:
     runs-on: ubuntu-26.04-arm
     environment: automated
     timeout-minutes: 20
+
+    # One at a time, as each run commits on top of the last. A run that waits is
+    # replaced by a newer one, which builds the same list.
+    concurrency:
+      group: commit-extensions-${{ github.ref }}
+      cancel-in-progress: false
 
     # id-token and attestations: the signature of the list is an attestation
     # of its build provenance, made with the OIDC token of this job.
@@ -100,9 +99,12 @@ jobs:
       # required checks of the ruleset of the default branch; the workflow
       # token cannot push to v1. A push with it also runs the checks on the
       # new commit.
+      # The ref, not the commit of the event: v1 may have moved on since, and
+      # only a commit on top of it can be pushed.
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.ref }}
           token: ${{ secrets.GH_TOKEN }}
           fetch-depth: 0
 
@@ -123,11 +125,13 @@ jobs:
       - name: Install pnpm dependencies
         run: timeout 300 pnpm install --color=always --frozen-lockfile
 
-      - name: Download extensions.json artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: extensions-json
-          path: ${{ runner.temp }}/built
+      # extensions.json stays the committed list, which the next steps compare with.
+      - name: Build the list
+        run: |-
+          pnpm --color=always build
+          mkdir -p "$RUNNER_TEMP/built"
+          mv extensions.json "$RUNNER_TEMP/built/extensions.json"
+          git checkout -- extensions.json
 
       # A run by hand signs the list again even when it did not change, after
       # verifying every item.
@@ -163,12 +167,36 @@ jobs:
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: node scripts/sign-extensions.mjs embed "$RUNNER_TEMP/extensions.unsigned.json" "$BUNDLE" extensions.json
 
+      # The signature is about the text of the list, not about a commit, so it
+      # stays valid on top of a commit that does not change the list. One that
+      # does has started a run of its own, which waits for this one.
       - name: Commit extensions.json
         if: steps.prepare.outputs.changed == 'true'
         run: |-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add extensions.json
-          if git commit -m "Regenerate extensions.json"; then
-            git push
-          fi
+          signed="$RUNNER_TEMP/extensions.signed.json"
+          cp extensions.json "$signed"
+          for attempt in 1 2 3 4 5; do
+            git add extensions.json
+            if git diff --cached --quiet; then
+              echo "The list is already on $GITHUB_REF."
+              exit 0
+            fi
+            git commit -m "Regenerate extensions.json"
+            if git push origin "HEAD:$GITHUB_REF"; then
+              exit 0
+            fi
+            echo "Push $attempt failed, trying again on top of the current $GITHUB_REF."
+            git fetch origin "$GITHUB_REF"
+            git reset --hard FETCH_HEAD
+            pnpm --color=always build
+            result="$(node scripts/sign-extensions.mjs prepare extensions.json "$signed" "$RUNNER_TEMP/extensions.newer.json")"
+            if [[ $result != "changed=false" ]]; then
+              echo "::warning::A newer commit changed the list, so its own run publishes it."
+              exit 0
+            fi
+            cp "$signed" extensions.json
+          done
+          echo "::error::Could not push extensions.json."
+          exit 1
