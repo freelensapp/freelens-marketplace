@@ -29,7 +29,7 @@ spec:
   tier: official
   package: "@freelensapp/karpenter-extension"
   versions:
-  - version: 2.4.0
+  - version: 2.5.0
     freelens: ^2.0.0
     sha256: 94177f1e3d285405bc2b65fe2d70fde93dd5962c3aeea8180761b58b827868a4
     provenance: true
