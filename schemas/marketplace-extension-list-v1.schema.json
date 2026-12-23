@@ -15,7 +15,7 @@
     },
     "items": {
       "type": "array",
-      "description": "The entries, official first, then by metadata.name",
+      "description": "The entries, official first, then by spec.displayName",
       "items": {
         "$ref": "marketplace-extension-v1.schema.json"
       }

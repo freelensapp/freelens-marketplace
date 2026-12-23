@@ -193,8 +193,13 @@ function main() {
     process.exit(1);
   }
 
+  // Freelens shows the entries in this order. The locale is fixed, so that the
+  // order, which the signature covers, does not depend on the machine.
   items.sort(
-    (a, b) => TIER_ORDER[a.spec.tier] - TIER_ORDER[b.spec.tier] || a.metadata.name.localeCompare(b.metadata.name),
+    (a, b) =>
+      TIER_ORDER[a.spec.tier] - TIER_ORDER[b.spec.tier] ||
+      a.spec.displayName.localeCompare(b.spec.displayName, "en") ||
+      a.metadata.name.localeCompare(b.metadata.name, "en"),
   );
 
   const list = {

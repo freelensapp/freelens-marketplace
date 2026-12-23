@@ -13,7 +13,8 @@ like the themes of Freelens, validated against
 validates all of them and writes `extensions.json`, a
 `MarketplaceExtensionList` validated against
 `schemas/marketplace-extension-list-v1.schema.json`, which the Freelens
-client reads, with the official entries first and then by `metadata.name`.
+client reads, with the official entries first and then by `displayName`, the
+order in which Freelens shows them.
 An entry with the annotation `freelens.app/unlisted: "true"`
 (`scripts/unlisted.mjs`) is validated, verified and bumped by Renovate as any
 other, but left out of `extensions.json`. `extensions/example`, the entry of
