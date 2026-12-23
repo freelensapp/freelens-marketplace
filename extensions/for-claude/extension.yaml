@@ -5,7 +5,7 @@ metadata:
   name: for-claude
 spec:
   displayName: Claude
-  summary: A Claude-powered chat per cluster that drives your own Claude Code installation with permission-gated Kubernetes tools.
+  summary: Unofficial Claude chat per cluster that drives your own Claude Code installation with permission-gated Kubernetes tools.
   description: |
     Not an official Anthropic product.
 
