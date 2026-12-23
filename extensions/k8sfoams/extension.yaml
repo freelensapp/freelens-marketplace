@@ -41,7 +41,6 @@ spec:
   versions:
   - version: 0.1.1
     freelens: ^2.1.0
-    url: https://github.com/adrianhaj/freelens-k8sfoams-extension/releases/download/v0.1.1/freelens-k8sfoams-extension-0.1.1.tgz
     sha256: 926516ced1096b0bc6d5277b4c99e00e9c1989392c0d71afb969f80fe565f2a3
   homepage: https://github.com/adrianhaj/freelens-k8sfoams-extension
   repository: https://github.com/adrianhaj/freelens-k8sfoams-extension
