@@ -38,6 +38,10 @@ spec:
   package: "@freelensapp/keda-extension"
   versions:
   - version: 2.2.0
+    freelens: ^2.2.0
+    sha256: e6df4256a3dc20ba239631acc42fcbf39030987c29e6c886133a0dcd35bfde4b
+    provenance: true
+  - version: 2.1.0
     freelens: ^2.1.0
     sha256: 119e80654e2aae1497f2eba4367a18b67dff8fa554c12eda2c9a86521c3bdd8b
     provenance: true
