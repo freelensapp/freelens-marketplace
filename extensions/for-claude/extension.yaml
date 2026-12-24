@@ -39,7 +39,7 @@ spec:
   tier: official
   package: "@freelensapp/for-claude-extension"
   versions:
-  - version: 1.1.0
+  - version: 1.2.0
     freelens: ^2.2.0
     sha256: d22f2c32dfd280fb15f89219a213709deeddeb62f15ceb098cab3417c3b84c20
     provenance: true
