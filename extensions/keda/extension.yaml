@@ -31,7 +31,9 @@ spec:
 
     ## Requirements
 
-    - KEDA 2.x, which serves `keda.sh/v1alpha1` and `eventing.keda.sh/v1alpha1`
+    - KEDA 2.x; Cloud Event Sources need KEDA 2.13, Cluster Cloud Event Sources
+      KEDA 2.16
+    - KEDA 2.7 to pause a ScaledObject, KEDA 2.11 to pause a ScaledJob
     - `patch` on `scaledobjects` or `scaledjobs`, for the actions of the menu
     - `get` on `external.metrics.k8s.io`, for the current value of the triggers
   tier: official
