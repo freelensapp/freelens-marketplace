@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: pod-security
+spec:
+  displayName: Pod Security
+  summary: Security checks for Pods and Pod Security Admission status of namespaces, shown in the details drawers and in two list views.
+  description: |
+    Shows whether a Pod follows common security best practices and whether
+    its namespace enforces Pod Security Admission (PSA). All checks run in
+    Freelens against the objects it already loaded. The extension adds no
+    components to the cluster.
+
+    - **Pod details**: a Security section with a shield, a score and the
+      result of every check.
+    - **Namespace details**: the PSA `enforce`, `audit` and `warn` labels.
+    - **Pod Security** in the cluster sidebar, with a **Pods** view (shield,
+      score and missing checks of every Pod) and a **Namespaces** view (PSA
+      levels and pinned versions).
+    - Checks can be ignored per Pod, owner or namespace with the annotation
+      `radarhq.io/ignore-checks`, and namespaces can be hidden in the
+      preferences.
+
+    ## Requirements
+
+    - Read access to Pods and Namespaces; ServiceAccounts and the owners of
+      a Pod improve the result of some checks.
+  tier: community
+  package: "@gastivo/freelens-pod-security-extension"
+  versions:
+  - version: 0.3.0
+    freelens: ^2.0.0
+    url: https://github.com/gastivo/freelens-pod-security-extension/releases/download/v0.3.0/gastivo-freelens-pod-security-extension-0.3.0.tgz
+    sha256: 0a10812332763594d26cd4efd7c4f1cebcb75877f183cd5c2c3e6f9e03d89233
+    provenance: true
+  homepage: https://github.com/gastivo/freelens-pod-security-extension
+  repository: https://github.com/gastivo/freelens-pod-security-extension
+  license: MIT
+  icon: icon.png
+  authors:
+  - name: Gastivo
+    url: https://github.com/gastivo
