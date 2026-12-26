@@ -18,7 +18,8 @@ spec:
 
     - **Your choice of model**: a local one served by Ollama, LM Studio or
       another OpenAI-compatible server, a gateway such as LiteLLM, or OpenAI,
-      Anthropic and Google Gemini with your own API key.
+      Anthropic and Google Gemini with your own API key. The model, and how
+      much it thinks before it answers, can be changed in the middle of a chat.
     - **Resources of any kind**, custom resources included: list, read, create,
       update, patch and delete them, read pod logs, resize pods in place, and
       scale and restart workloads.
@@ -29,8 +30,10 @@ spec:
       asking before every change to never asking.
     - **Secrets**: the agent reads their values only with your approval, unless
       you turn that off.
-    - **Explain** in the menu of a warning Event analyzes it in the chat, where
-      you can go on with "Fix it".
+    - **Ask AI** in the menu of an object, such as a Pod, an Event or a custom
+      resource of a known project, suggests questions about it and lets you
+      choose what the agent reads first: the manifest, the events, the pod logs
+      and more.
     - **Context and cost** of the chat at a glance, with a cost limit that
       warns you.
     - **MCP servers**, optional, in place of the built-in tools.
