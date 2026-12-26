@@ -14,7 +14,7 @@ spec:
 
     - **Pod details**: a Security section with a shield, a score and the
       result of every check.
-    - **Namespace details**: the PSA `enforce`, `audit` and `warn` labels.
+    - **Namespace details**: the PSA `enforce` label.
     - **Pod Security** in the cluster sidebar, with a **Pods** view (shield,
       score and missing checks of every Pod) and a **Namespaces** view (PSA
       levels and pinned versions).
