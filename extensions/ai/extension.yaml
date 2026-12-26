@@ -3,43 +3,51 @@ apiVersion: freelens.app/v1
 kind: MarketplaceExtension
 metadata:
   name: ai
-  annotations:
-    # Until https://github.com/freelensapp/freelens-ai-extension/issues/347 is fixed.
-    freelens.app/unlisted: "true"
 spec:
   displayName: AI
-  summary: Talk to your cluster in natural language with an AI agent that reads, explains and, with your approval, changes resources.
+  summary: Chat with an AI agent that reads, explains and, with your approval, changes your cluster. Needs only an LLM API or a local model.
   description: |
-    Freelens AI brings a chat with an AI agent into Freelens, with one
-    conversation per cluster. The agent reads, explains and, with your
-    approval, changes Kubernetes resources, while the chat keeps the full
-    context of the conversation.
+    Freelens AI is a chat with an AI agent in every cluster. Ask about the
+    cluster in your own words: the agent reads its resources, logs and events,
+    explains what it finds, and, unless you allow it more, asks for your
+    approval before it changes anything.
 
-    The extension is a client of a large language model API: it talks the
-    OpenAI Chat Completions and Responses APIs, to OpenAI directly or to any
-    endpoint that implements them, such as an OpenAI-compatible gateway. You
-    bring your own API key, and the provider bills you per token.
+    All it needs is an LLM API. The agent and its Kubernetes tools are part of
+    the extension, so there is no other AI agent, command line tool or server
+    to install.
 
-    - **Cluster operations through tools**: list, get, create, update, patch
-      and delete any resource kind, CRDs included, read pod logs, resize pods
-      in place, scale and restart workloads, and analyze warning events.
-    - **Human in the loop**: every change is shown as YAML for review and
-      applied only after you approve it, with the current state of the
-      resource kept, so that a change can be reverted.
-    - **MCP agent**: MCP servers, configured per cluster, run in Freelens and
-      reach the cluster the chat is open for.
-    - **Persistent sessions**: the transcript survives restarts, with a live
-      token counter and cost estimate.
+    - **Your choice of model**: a local one served by Ollama, LM Studio or
+      another OpenAI-compatible server, a gateway such as LiteLLM, or OpenAI,
+      Anthropic and Google Gemini with your own API key.
+    - **Resources of any kind**, custom resources included: list, read, create,
+      update, patch and delete them, read pod logs, resize pods in place, and
+      scale and restart workloads.
+    - **kubectl and helm**, those of Freelens, for what the other tools do not
+      cover, such as Helm releases.
+    - **Approvals**: a change is shown before it runs, as YAML or as a diff,
+      with the current state of the resource. Four permission modes, from
+      asking before every change to never asking.
+    - **Secrets**: the agent reads their values only with your approval, unless
+      you turn that off.
+    - **Explain** in the menu of a warning Event analyzes it in the chat, where
+      you can go on with "Fix it".
+    - **Context and cost** of the chat at a glance, with a cost limit that
+      warns you.
+    - **MCP servers**, optional, in place of the built-in tools.
+
+    What the agent reads goes to the provider of the model, which bills you for
+    the requests. With a local model it stays on your computer.
+
+    ## Requirements
+
+    - Freelens 2.2 or newer.
+    - An LLM API with a model that supports tool calling.
   tier: official
   package: "@freelensapp/ai-extension"
   versions:
   - version: 2.0.0
     freelens: ^2.2.0
     sha256: 63a15507ec0346fe235bf676fbb0c346c5a8f8b111d3355f55f2d0bd8eb96e9b
-    provenance: true
-  - version: 1.0.0
-    freelens: ^2.0.0
-    sha256: 4e4f902b9de6c2b5e13c8c2d4df31ec5a9bce91ca9d9e95717834d200da67b03
     provenance: true
   homepage: https://github.com/freelensapp/freelens-ai-extension
   repository: https://github.com/freelensapp/freelens-ai-extension
