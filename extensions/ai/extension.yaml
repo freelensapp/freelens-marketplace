@@ -45,7 +45,7 @@ spec:
   tier: official
   package: "@freelensapp/ai-extension"
   versions:
-  - version: 2.0.0
+  - version: 2.1.0
     freelens: ^2.2.0
     sha256: 63a15507ec0346fe235bf676fbb0c346c5a8f8b111d3355f55f2d0bd8eb96e9b
     provenance: true
