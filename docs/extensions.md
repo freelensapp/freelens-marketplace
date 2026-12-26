@@ -231,16 +231,22 @@ Two checks run on the pull request:
 Renovate watches the first item of `versions`, when it comes from npm: after
 a new version of the package is published on npm, it opens a pull request
 that bumps that `version`, and a workflow updates its `sha256` on the same
-branch. It does not touch the other items, nor an item from a URL, which are
-updated by hand. A version that no longer has provenance fails **Verify
-packages** until `provenance: true` is removed from it.
+branch. A version that no longer has provenance fails **Verify packages** until
+`provenance: true` is removed from it.
+
+It also watches a first item whose `url` is an asset of a GitHub release: after
+a new release of that repository, the pull request bumps `version`, `url` and
+`sha256` together. The manifest needs nothing more for it, but the asset has to
+keep its name, `<name>-<version>.tgz`, as `npm pack` names it, and the tag has
+to be the version, with or without a leading `v`. Otherwise, and for any other
+`url`, the item is updated by hand, as are the items after the first.
 
 When a new version needs another range of Freelens, such as a major version
-that moves to `^3.0.0`, Renovate keeps the old range, and the same workflow
-fixes it: the new version takes `engines.freelens` of its package as its
-range, and the item it replaced comes back under it, as it still serves the
-older Freelens 2.x. A pull request of an author that does the same is fixed
-the same way by hand:
+that moves to `^3.0.0`, Renovate keeps the old range, and for a package on npm
+the same workflow fixes it: the new version takes `engines.freelens` of its
+package as its range, and the item it replaced comes back under it, as it
+still serves the older Freelens 2.x. An item from a URL and a pull request of
+an author are fixed the same way by hand:
 
 <!-- biome-ignore format: indentless sequences, as in the manifests -->
 

@@ -161,16 +161,16 @@ item comes from npm. It matches `package:` and the version separately and
 combines them (`matchStringsStrategy: combination`), because other fields lie
 between the two. `package:` is anchored at two spaces of indentation, a key of
 `spec`. The version matches only right after `versions:`, and only when
-`sha256:` follows `freelens:`, so an item with `url:` between them is left
-alone. The pattern relies on the order of the keys of an item (`version`,
-`freelens`, `url`, `sha256`, `provenance`), which the build enforces. The bump
-keeps the `sha256` of the old version and its `freelens` range;
-`sha256-update.yaml` runs `pnpm verify --update-sha256 --update-freelens` on
-the Renovate branch and commits the result there like `biome-migrate.yaml`.
-`--update-sha256` replaces the `sha256` of a changed item from npm by the
-digest of its tarball, checked against npm's `dist.integrity`.
-`--update-freelens` handles a first item whose range admits a Freelens that
-`engines.freelens` of the new version does not: the item takes
+`sha256:` follows `freelens:`, so an item with `url:` between them is left to
+the manager for GitHub releases below. The pattern relies on the order of the
+keys of an item (`version`, `freelens`, `url`, `sha256`, `provenance`), which
+the build enforces. The bump keeps the `sha256` of the old version and its
+`freelens` range; `sha256-update.yaml` runs `pnpm verify --update-sha256
+--update-freelens` on the Renovate branch and commits the result there like
+`biome-migrate.yaml`. `--update-sha256` replaces the `sha256` of a changed
+item from npm by the digest of its tarball, checked against npm's
+`dist.integrity`. `--update-freelens` handles a first item whose range admits
+a Freelens that `engines.freelens` of the new version does not: the item takes
 `engines.freelens` verbatim, and the first item of the base, copied as text
 from `git show`, is restored under it when `isOffered` of
 `scripts/freelens-range.mjs` says it still serves some Freelens, the fix
@@ -178,15 +178,29 @@ from `git show`, is restored under it when `isOffered` of
 than the base's first item of the same package, so a second run on its own
 commit finds nothing to do, and the workflow refuses to commit twice anyway.
 Neither flag updates an item with `url`, whose asset could be replaced. The
-matched text holds the `freelens:` range too, so
-the package rule sets `autoReplaceGlobalMatch: false`: with the default,
-Renovate replaces every occurrence of the old version in it, and a bump of
-`2.0.0` would rewrite a range `^2.0.0`. Older items and URL items are updated
-by hand. Each extension gets a PR of its own, without a `groupName`, so
-that it is reviewed on its own, and a failing check of one holds back only
-its own PR.
+matched text holds the `freelens:` range too, so the package rule sets
+`autoReplaceGlobalMatch: false`: with the default, Renovate replaces every
+occurrence of the old version in it, and a bump of `2.0.0` would rewrite a
+range `^2.0.0`. Older items are updated by hand. Each extension gets a PR of
+its own, without a `groupName`, so that it is reviewed on its own, and a
+failing check of one holds back only its own PR.
 
-Test a change of the pattern against every manifest with Renovate itself
+A second custom manager handles a first item whose `url` is an asset of a
+GitHub release. It reads the repository and the tag from the `url`, so the
+manifest needs no hint in a comment. The version stands in `version`, in the
+tag and in the name of the file, so `autoReplaceStringTemplate` writes the
+item anew and takes over the `freelens:` line as it is. The datasource
+`github-release-attachments` finds the asset with the old `sha256` in the old
+release and gives the digest of the asset of that name in the new one. It
+never changes the digest of a version that stays the same, so an asset that
+was replaced in its release does not get into the list with a bump of its
+digest alone. The digest of a new version is only what GitHub serves for it,
+with no `dist.integrity` to compare to, so the provenance and the review of
+the PR count for more there. `sha256-update.yaml` leaves such an item alone,
+its `freelens` range included. An asset not named `<name>-<version>.tgz` and
+any other `url` do not match, and are updated by hand.
+
+Test a change of a pattern against every manifest with Renovate itself
 (`renovate --platform=local --dry-run=lookup` on a copy of the repository,
 which logs "Using RE2 regex engine" and the extracted dependencies), not with
 the regular expressions of JavaScript alone.

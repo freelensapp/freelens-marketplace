@@ -139,7 +139,7 @@
       "description": [
         "The npm package of an extension.yaml and the version of the first item of its versions, the newest one.",
         "The fields are matched separately and combined, as other fields lie between them. `package:` is anchored at a key of spec, indented by two spaces, so that no other key matches.",
-        "The version matches only in the first item, right after `versions:`, and only when `sha256:` follows `freelens:`: an item with `url:` between them is not on npm, and older items serve older Freelens versions. It relies on the order of the keys of an item (version, freelens, url, sha256, provenance), which scripts/build-extensions.mjs enforces. The bump leaves sha256 of the old version, which sha256-update.yaml replaces on the branch."
+        "The version matches only in the first item, right after `versions:`, and only when `sha256:` follows `freelens:`: an item with `url:` between them is not on npm and has the manager below, and older items serve older Freelens versions. It relies on the order of the keys of an item (version, freelens, url, sha256, provenance), which scripts/build-extensions.mjs enforces. The bump leaves sha256 of the old version, which sha256-update.yaml replaces on the branch."
       ],
       "customType": "regex",
       "managerFilePatterns": ["/^extensions/[^/]+/extension\\.yaml$/"],
@@ -150,6 +150,21 @@
       ],
       "datasourceTemplate": "npm",
       "versioningTemplate": "npm"
+    },
+    {
+      "description": [
+        "The tarball of a GitHub release in an extension.yaml: the first item of its versions, the newest one, when it has a `url` of a release. No hint is needed in the manifest, as the URL names the repository and the tag.",
+        "The version is in three places, `version`, the tag and the name of the file, and must not be replaced in the `freelens:` range, so autoReplaceStringTemplate writes the item anew: the line of `freelens:` and the name of the file without its version come from the matched text. The file has to be named <name>-<version>.tgz, as npm pack names it; the tag may start with v.",
+        "The datasource also gives the sha256 of the same file in the new release. When it finds none, the item keeps the old digest, which Verify packages refuses."
+      ],
+      "customType": "regex",
+      "managerFilePatterns": ["/^extensions/[^/]+/extension\\.yaml$/"],
+      "matchStrings": [
+        "  versions:\\n  - version: [^\\s]+\\n    freelens: [^\\n]+\\n    url: https://github\\.com/(?<packageName>[^/\\s]+/[^/\\s]+)/releases/download/(?<currentValue>v?[0-9][^/\\s]*)/[^/\\s]+-[0-9]+\\.[0-9]+\\.[0-9]+[^/\\s]*\\.tgz\\n    sha256: (?<currentDigest>[0-9a-f]{64})"
+      ],
+      "autoReplaceStringTemplate": "  versions:\n  - version: {{{replace '^v' '' newValue}}}\n{{{lookup (split replaceString '\n') 2}}}\n    url: https://github.com/{{{packageName}}}/releases/download/{{{newValue}}}/{{{replace '^.*/|-[0-9]+[.][0-9]+[.][0-9]+[^/]*$' '' (lookup (split replaceString '\n') 3)}}}-{{{replace '^v' '' newValue}}}.tgz\n    sha256: {{#if newDigest}}{{{newDigest}}}{{else}}{{{currentDigest}}}{{/if}}",
+      "datasourceTemplate": "github-release-attachments",
+      "versioningTemplate": "semver"
     },
     {
       "description": "Tools run with pnpm dlx.",

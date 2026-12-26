@@ -89,7 +89,8 @@ for `repository`.
 - **Renovate** bumps the first item of `versions` of an entry when it comes
   from npm, and `sha256-update.yaml` updates its `sha256` on the branch, and
   its `freelens` range when the new version needs a newer Freelens, keeping
-  the item it replaced for the older one.
+  the item it replaced for the older one. For an item from a GitHub release,
+  Renovate bumps `version`, `url` and `sha256` itself.
 
 Trunk and Biome check the formatting of every file, the manifests included.
 
