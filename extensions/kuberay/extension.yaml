@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: kuberay
+spec:
+  displayName: KubeRay
+  summary: Inspect Ray jobs, driver pods, and GPU worker workloads in Freelens.
+  description: |
+    Select a RayCluster in the Ray sidebar to inspect jobs and worker workloads.
+    For failed jobs, compare the failure time with container termination reasons,
+    exit codes, and memory limits.
+
+    The extension uses your existing Kubernetes permissions for read-only access.
+    This is a community extension, not an official KubeRay extension.
+  tier: community
+  package: freelens-kuberay-extension
+  versions:
+  - version: 0.1.0
+    freelens: ^2.1.0
+    url: https://github.com/vmourikis/freelens-kuberay-extension/releases/download/v0.1.0/freelens-kuberay-extension-0.1.0.tgz
+    sha256: 6381f1ee915ce542ce822db74f542d200df00c1bdf44690269b21096f1b410e7
+  homepage: https://github.com/vmourikis/freelens-kuberay-extension
+  repository: https://github.com/vmourikis/freelens-kuberay-extension
+  license: MIT
