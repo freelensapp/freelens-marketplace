@@ -16,10 +16,10 @@ spec:
   tier: community
   package: freelens-kuberay-extension
   versions:
-  - version: 0.1.0
+  - version: 0.1.1
     freelens: ^2.1.0
-    url: https://github.com/vmourikis/freelens-kuberay-extension/releases/download/v0.1.0/freelens-kuberay-extension-0.1.0.tgz
-    sha256: 6381f1ee915ce542ce822db74f542d200df00c1bdf44690269b21096f1b410e7
+    url: https://github.com/vmourikis/freelens-kuberay-extension/releases/download/v0.1.1/freelens-kuberay-extension-0.1.1.tgz
+    sha256: 134fbbf682b1cd89b1963a94c36f6e637ed5d2987df24bd20ba5cea2abc8475e
   homepage: https://github.com/vmourikis/freelens-kuberay-extension
   repository: https://github.com/vmourikis/freelens-kuberay-extension
   license: MIT
