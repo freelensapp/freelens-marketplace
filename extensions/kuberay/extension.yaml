@@ -23,3 +23,4 @@ spec:
   homepage: https://github.com/vmourikis/freelens-kuberay-extension
   repository: https://github.com/vmourikis/freelens-kuberay-extension
   license: MIT
+  icon: icon.png
