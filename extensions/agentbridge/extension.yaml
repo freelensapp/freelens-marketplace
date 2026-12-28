@@ -5,7 +5,22 @@ metadata:
   name: agentbridge
 spec:
   displayName: AgentBridge
-  summary: Bring an AI coding agent into every Kubernetes cluster you manage — without leaving Freelens.
+  summary: Run your AI coding agent in a Freelens terminal already pointed at the Kubernetes cluster you have open.
+  description: |
+    Open a cluster, choose your provider, and start a session. AgentBridge
+    launches your CLI in a docked Freelens terminal with `KUBECONFIG` set for
+    that cluster. Use it to investigate a crash loop, review recent events,
+    or check what’s deployed.
+
+    Choose from OpenCode, Claude Code, GitHub Copilot CLI, OpenAI Codex CLI,
+    or Pi. Each cluster and provider pair gets its own workspace, so
+    instructions, guardrails, and skills carry over between sessions.
+
+    Guardrails control when the agent asks for approval. Kubernetes RBAC
+    determines what the session can do in the cluster.
+
+    **Requirements:** Freelens 2.0 or newer and at least one supported CLI
+    installed and available on your `PATH`.
   tier: official
   package: "@freelensapp/agentbridge-extension"
   versions:
