@@ -43,6 +43,10 @@ spec:
   package: "@freelensapp/kafka-extension"
   versions:
   - version: 2.0.1
+    freelens: ^2.1.0
+    sha256: fa0fd90d2b929e7925efe8598cee8dce0ad4f3fed008414de82d72faccb31678
+    provenance: true
+  - version: 2.0.0
     freelens: ^2.0.0
     sha256: f49d8beca5eee1c531ed615922abf4456cb0786ae52e1c390d9861a0e6b31f64
     provenance: true
