@@ -41,7 +41,7 @@ spec:
   versions:
   - version: 2.5.0
     freelens: ^2.2.0
-    sha256: 9582bcaac7fa93b3d2232b5c01818b80cba17ecd77209b6b6bdc7b906871ec49
+    sha256: aa312b04565d6629654781c811e9db59baa9129bf3ac9de4743ad747a355370b
     provenance: true
   - version: 2.3.2
     freelens: ^2.0.0
