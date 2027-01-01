@@ -39,7 +39,7 @@ spec:
   tier: official
   package: "@freelensapp/eso-extension"
   versions:
-  - version: 2.4.0
+  - version: 2.5.0
     freelens: ^2.2.0
     sha256: 9582bcaac7fa93b3d2232b5c01818b80cba17ecd77209b6b6bdc7b906871ec49
     provenance: true
