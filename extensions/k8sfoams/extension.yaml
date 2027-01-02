@@ -41,7 +41,7 @@ spec:
   versions:
   - version: 0.2.0
     freelens: ^2.1.0
-    sha256: 004a270c5452e12fe00422b90a8ecf6bf7e049fedde615721ab43e3bf0af7483
+    sha256: 34ead2fb8a9adffe2df845ff7364f810f75665078a6eb04268cbead6cb916742
     provenance: true
   homepage: https://github.com/adrianhaj/freelens-k8sfoams-extension
   repository: https://github.com/adrianhaj/freelens-k8sfoams-extension
