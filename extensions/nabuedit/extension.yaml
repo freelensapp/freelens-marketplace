@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/freelensapp/freelens-marketplace/v1/schemas/marketplace-extension-v1.schema.json
+apiVersion: freelens.app/v1
+kind: MarketplaceExtension
+metadata:
+  name: nabuedit
+spec:
+  displayName: NabuEdit
+  summary: Opens Secrets, ConfigMaps and logs in the NabuEdit text editor.
+  description: |
+    Adds menu items that open objects of the cluster in the text editor
+    [NabuEdit](https://github.com/huber-and/nabuedit):
+
+    - **Secrets and ConfigMaps** as a whole or a single entry, Secrets decoded.
+      After you edit an entry, NabuEdit shows the difference, asks, makes a
+      local backup and writes it back to the cluster.
+    - **Logs** of Pods, Deployments, StatefulSets and DaemonSets.
+
+    Needs NabuEdit 0.3.0 or later, installed on macOS or Windows, and
+    `kubectl`. The extension passes only names and the path of the kubeconfig
+    to NabuEdit, which asks before it decodes a Secret.
+
+    Clusters that Freelens reaches only through a proxy from its own settings
+    do not work.
+  tier: community
+  package: "@huber-and/freelens-nabuedit"
+  versions:
+  - version: 0.3.0
+    freelens: ^2.2.0
+    url: https://github.com/huber-and/nabuedit/releases/download/v0.3.0/huber-and-freelens-nabuedit-0.3.0.tgz
+    sha256: a65ad5fcbbc91c53c7bce16dd96ab4d5301ca1f4aa49cd02e0308235f9ba040c
+    provenance: true
+  homepage: https://github.com/huber-and/nabuedit
+  repository: https://github.com/huber-and/nabuedit
+  license: Apache-2.0
+  icon: icon.png
+  authors:
+  - name: Andreas Huber
+    url: https://github.com/huber-and
