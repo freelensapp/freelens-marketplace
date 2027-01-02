@@ -24,9 +24,9 @@ spec:
   tier: official
   package: "@freelensapp/agentbridge-extension"
   versions:
-  - version: 2.1.0
+  - version: 2.2.0
     freelens: ^2.0.0
-    sha256: 7a97938bd5ec5bbd7433c4daf7a7843d143cd11875e310c525c9313da3fbb82b
+    sha256: 38970b3beccfb32560b8d9721b1913e0e6f0b8e19a584032258ad033b95d7475
     provenance: true
   homepage: https://github.com/freelensapp/freelens-agentbridge-extension
   repository: https://github.com/freelensapp/freelens-agentbridge-extension
